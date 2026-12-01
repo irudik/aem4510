@@ -73,44 +73,16 @@ knitr::opts_chunk$set(
 ```
 
 ``` r
-red_pink &lt;- "#e64173"
-# A blank theme for ggplot
-theme_empty &lt;- theme_minimal() +
+hedonic_plot_theme = theme_minimal(base_size = 24) +
   theme(
-    legend.position = "none",
-    title = element_text(size = 24),
-    axis.text.x = element_text(size = 24), axis.text.y = element_text(size = 24, color = "#ffffff"),
-    axis.title.x = element_text(size = 24), axis.title.y = element_text(size = 24),
-    panel.grid.minor.x = element_blank(), panel.grid.major.y = element_blank(),
-    panel.grid.minor.y = element_blank(), panel.grid.major.x = element_blank(),
-    panel.background = element_rect(fill = "#ffffff", colour = NA),
-    plot.background = element_rect(fill = "#ffffff", colour = NA),
-    axis.line = element_line(colour = "black"), axis.ticks = element_line(),
+    plot.title = element_text(size = 24),
+    axis.text = element_text(size = 24),
+    axis.title = element_text(size = 24),
+    axis.line = element_line(colour = "black"),
+    panel.grid = element_blank(),
+    panel.background = element_rect(fill = "white", colour = NA),
+    plot.background = element_rect(fill = "white", colour = NA)
   )
-theme_blank &lt;- theme_minimal() +
-  theme(
-    legend.position = "none",
-    title = element_text(size = 24),
-    axis.text.x = element_blank(), axis.text.y = element_blank(),
-    axis.title.x = element_blank(), axis.title.y = element_blank(),
-    panel.grid.minor.x = element_blank(), panel.grid.major.y = element_blank(),
-    panel.grid.minor.y = element_blank(), panel.grid.major.x = element_blank(),
-    panel.background = element_rect(fill = "#ffffff", colour = NA),
-    plot.background = element_rect(fill = "#ffffff", colour = NA),
-    axis.line = element_blank(), axis.ticks = element_blank(),
-  ) 
-theme_regular &lt;- 
-  theme_minimal() +
-  theme(
-    legend.position = "none",
-    title = element_text(size = 24),
-    axis.text.x = element_text(size = 24), axis.text.y = element_text(size = 24),
-    axis.title.x = element_text(size = 24), axis.title.y = element_text(size = 24),
-    panel.grid.minor.x = element_blank(), panel.grid.minor.y = element_blank(),
-    panel.grid.major.x = element_blank(), axis.ticks = element_line(),  axis.line = element_line(),
-    panel.background = element_rect(fill = "#ffffff", colour = NA),
-    plot.background = element_rect(fill = "#ffffff", colour = NA)
-  ) 
 ```
 
 ---
@@ -253,19 +225,19 @@ name: superfund
 
 # Superfund
 
-Congress passes Comprehensive Environmental Response, Compensation, and Liability Act (“Superfund”) in 1980
+Congress created Superfund in 1980 to address hazardous waste sites nationwide.
 
 --
 
-Located and analyzed hazardous waste sites nation-wide
+By the end of fiscal year 2025, EPA had completed 55,630 site assessments to determine where further action was needed.
 
 --
 
-Since then, the EPA has identified more than 47,000 hazardous waste sites that potentially require some sort of cleanup action
+At that point, 1,343 sites were on EPA’s National Priorities List for cleanup. [EPA](https://www.epa.gov/superfund/superfund-remedial-annual-accomplishments-metrics-fiscal-year-2025)
 
 --
 
-By 2005: $35 billion in federal funding has been spent at roughly 800 sites
+From fiscal years 1996 through 2024, EPA spent $25.8 billion (in 2024 dollars) at nonfederal sites on the National Priorities List. [GAO](https://www.gao.gov/products/gao-27-107925)
 
 ---
 
@@ -275,7 +247,7 @@ By 2005: $35 billion in federal funding has been spent at roughly 800 sites
 
 --
 
-Even before the budget crisis in Washington, there were many calls for an evaluation of the costs and the benefits of the program 
+There were many calls for an evaluation of the costs and the benefits of the program
 
 --
 
@@ -303,6 +275,7 @@ Main idea: Take two otherwise very similar houses: one in a neighborhood surroun
 
 How do their prices differ?
 
+---
 
 # The hedonic method
 
@@ -430,8 +403,7 @@ Here we will assume the supply of houses is fixed in the short run so the price 
 
 
 .pull-left[
-
-![hedonic price curves slope up at a decreasing rate](12-slides-hedonics_files/figure-html/price_fct-1.png)
+&lt;img src="12-slides-hedonics_files/figure-html/price_fct-1.png" alt="Property prices rise with environmental quality at a decreasing rate." width="100%" /&gt;
 ]
 
 .pull-right[
@@ -453,8 +425,7 @@ Analogous to regular demand curves holding income fixed
 
 
 .pull-left[
-
-![higher discount rates mean lower value](12-slides-hedonics_files/figure-html/implicit_price-1.png)
+&lt;img src="12-slides-hedonics_files/figure-html/implicit_price-1.png" alt="The implicit price falls as environmental quality increases." width="100%" /&gt;
 ]
 
 .pull-right[
@@ -736,7 +707,7 @@ Top row of the last three columns are the important ones
 
 # Superfund results
 
-Superfund cleanups had .hi[economically and statistically insignificant effects] on property values, rental rates, housing supply, population, who lives near the site: 0.7-2.7% depending on the model
+Superfund cleanups had **economically insignificant effects** on property values, rental rates, housing supply, population, who lives near the site: 0.7-2.7% depending on the model
 
 --
 

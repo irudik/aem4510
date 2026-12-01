@@ -1,0 +1,113 @@
+
+
+processing file: 08-slides-second-best.Rmd
+1/105                                     
+2/105 [setup]                             
+3/105 [xaringanExtra]                     
+4/105 [unnamed-chunk-1]                   
+5/105                                     
+6/105 [perf-comp-area-01]                 
+7/105                                     
+8/105 [perf-comp-area-02]                 
+9/105                                     
+10/105 [perf-comp-area-03]                 
+11/105                                     
+12/105 [perf-comp-area-04]                 
+13/105                                     
+14/105 [perf-comp-area-05]                 
+15/105                                     
+16/105 [monopoly]                          
+17/105                                     
+18/105 [monopoly2]                         
+19/105                                     
+20/105 [monopoly3]                         
+21/105                                     
+22/105 [monopoly4]                         
+23/105                                     
+24/105 [monopoly5]                         
+25/105                                     
+26/105 [monopoly6_base]                    
+27/105                                     
+28/105 [monopoly6_tax]                     
+29/105                                     
+30/105 [monopoly6_tax_gain]                
+31/105                                     
+32/105 [output]                            
+33/105                                     
+34/105 [unnamed-chunk-2]                   
+35/105                                     
+36/105 [intensity-market-step-01]          
+37/105                                     
+38/105 [intensity-market-step-02]          
+39/105                                     
+40/105 [intensity-market-step-03]          
+41/105                                     
+42/105 [intensity-market-step-04]          
+43/105                                     
+44/105 [intensity-market-step-05]          
+45/105                                     
+46/105 [intensity-market-step-06]          
+47/105                                     
+48/105 [intensity-market-step-07]          
+49/105                                     
+50/105 [intensity-market-step-08]          
+51/105                                     
+52/105 [intensity-market-step-09]          
+53/105                                     
+54/105 [intensity-market-step-10]          
+55/105                                     
+56/105 [intensity-market-step-11]          
+57/105                                     
+58/105 [intensity-market-step-12]          
+59/105                                     
+60/105 [intensity-market-step-13]          
+61/105                                     
+62/105 [intensity-diagram-01]              
+63/105                                     
+64/105 [intensity-diagram-02]              
+65/105                                     
+66/105 [intensity-diagram-03]              
+67/105                                     
+68/105 [intensity-diagram-04]              
+69/105                                     
+70/105 [intensity-diagram-05]              
+71/105                                     
+72/105 [intensity-diagram-06]              
+73/105                                     
+74/105 [intensity-diagram-06-feasible]     
+75/105                                     
+76/105 [intensity-diagram-07]              
+77/105                                     
+78/105 [intensity-diagram-08]              
+79/105                                     
+80/105 [intensity-diagram-09]              
+81/105                                     
+82/105 [intensity-diagram-10]              
+83/105                                     
+84/105 [intensity-fall-diagram-01]         
+85/105                                     
+86/105 [intensity-fall-diagram-02]         
+87/105                                     
+88/105 [intensity-fall-diagram-03]         
+89/105                                     
+90/105 [intensity-fall-diagram-04]         
+91/105                                     
+92/105 [intensity-fall-diagram-05]         
+93/105                                     
+94/105 [intensity-fall-diagram-06]         
+95/105                                     
+96/105 [intensity-fall-diagram-06-feasible]
+97/105                                     
+98/105 [intensity-fall-diagram-07]         
+99/105                                     
+100/105 [intensity-fall-diagram-08]         
+101/105                                     
+102/105 [intensity-fall-diagram-09]         
+103/105                                     
+104/105 [intensity-fall-diagram-10]         
+105/105                                     
+output file: 08-slides-second-best.knit.md
+
+/opt/homebrew/bin/pandoc +RTS -K512m -RTS 08-slides-second-best.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output 08-slides-second-best.html --lua-filter /opt/homebrew/lib/R/4.6/site-library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /opt/homebrew/lib/R/4.6/site-library/rmarkdown/rmarkdown/lua/latex-div.lua --lua-filter /opt/homebrew/lib/R/4.6/site-library/rmarkdown/rmarkdown/lua/table-classes.lua --wrap preserve -V 'mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML' -V 'title-slide-class=center, middle, inverse, title-slide' --standalone --section-divs --template /opt/homebrew/lib/R/4.6/site-library/xaringan/rmarkdown/templates/xaringan/resources/default.html --syntax-highlighting none --css my-css.css --css 08-second-best.css --include-in-header /var/folders/h1/4995qjjn69sdz_klqd91tbj80000gp/T//RtmpCCDoBe/rmarkdown-str101603b4b3342.html --include-before-body /var/folders/h1/4995qjjn69sdz_klqd91tbj80000gp/T//RtmpCCDoBe/xaringan1016070fcf3e5.md --include-after-body /var/folders/h1/4995qjjn69sdz_klqd91tbj80000gp/T//RtmpCCDoBe/xaringan10160873e5f0.js --variable title-slide=true --variable math=true 
+
+Output created: 08-slides-second-best.html

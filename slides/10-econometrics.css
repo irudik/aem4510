@@ -1,0 +1,19 @@
+/* Keep lecture text readable while leaving room for figures and final reveals */
+.remark-slide-content {
+  line-height: 1.35;
+}
+
+.remark-slide-content p {
+  margin-top: 0.6em;
+  margin-bottom: 0.6em;
+}
+
+.remark-slide-content li {
+  margin-top: 0.1em;
+  margin-bottom: 0.1em;
+}
+
+/* The introductory table has room for larger entries after shortening its notes */
+.dataset-preview table {
+  font-size: 24px;
+}

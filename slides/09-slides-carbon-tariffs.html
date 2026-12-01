@@ -1358,8 +1358,7 @@ count: false
 
 .pull-right[
 
-- `\(b\)` is the consumption deadweight loss from the higher price
-- Reduced consumption where the private benefit `\(D[i]\)` was greater than the PMC of production `\(P_W\)`
+- The consumer surplus loss is `\(R_t + R_\tau + b\)`
 
 ]
 
@@ -1396,7 +1395,6 @@ Adding a carbon tariff:
 - We are now making foreign production/emissions more expensive for our domestic consumers
 - Consumers can no longer as easily switch to imports
 - Emissions fall because they are correctly priced (good!)
-- Consumption falls (bad!)
 
 ---
 
@@ -1684,7 +1682,7 @@ Welfare and environment:
 - Net social benefit is `\((b+f)-(b+a) = f-a\)`
 - Gains from real reductions in pollution
 - Losses from inefficient subsidization of domestic production
-- Net effect is ambiguous
+- Carbon tariffs alone can increase or decrease welfare
 
 ]
 
@@ -1831,11 +1829,23 @@ name: world-tax
 
 .pull-right[
 
-Suppose the rest of the world already prices carbon so `\(P_W\)` reflects the carbon cost *abroad*:
+Suppose the rest of the world already prices in carbon costs so `\(P_W\)` reflects the carbon cost *abroad*:
 - Country `\(i\)` still produces `\(q_i^S\)` without its own carbon tax
 - The efficient output for country `\(i\)` is `\(q_{it}^S\)`, where SMC = `\(P_W\)`
 
 ]
+
+---
+
+# World carbon tax: intuition
+
+- .hi[Consumers already face the right price:] `\(P_W\)` includes the marginal costs of carbon, so domestic consumption is already efficient
+
+- .hi[Untaxed domestic producers get an implicit subsidy:] they receive the higher `\(P_W\)` without paying for their own emissions, so they overproduce
+
+- .hi[A domestic carbon tax corrects production:] it lowers producers' net price to `\(P_W-t\)`, curbing domestic output and reversing leakage into our country
+
+Consumers still pay `\(P_W\)`: the domestic tax corrects producers' incentives without raising the consumer price further
 
 ---
 
@@ -1849,9 +1859,9 @@ Suppose the rest of the world already prices carbon so `\(P_W\)` reflects the ca
 
 .pull-right[
 
-- At `\(q_i^S\)`, SMC exceeds the revenue from selling the good at `\(P_W\)`
-- `\(q_i^S - q_{it}^S\)` is leakage *into* the country from carbon taxation abroad 
-- `\(a\)` is the resulting deadweight loss from overproduction domestically
+- The implicit subsidy shifts production into our country, where MC is too high
+- Foreign private MC is `\(P_W-t\)`; untaxed domestic firms expand until MC = `\(P_W\)`
+- Area `\(a\)` is the extra cost of domestic production instead of cheaper imports
 
 ]
 
@@ -1886,11 +1896,10 @@ count: false
 
 .pull-right[
 
-Why are those extra imports not leakage?
-- Foreign producers already face the same carbon price
-- The earlier distortion was leakage from the rest of the world to country `\(i\)`
-- Those imports reverse that leakage
-- The DWL `\(a\)` disappears
+The tax removes the implicit subsidy:
+- Production shifts to foreign firms with lower MC
+- Equal emissions intensities mean total emissions are unchanged
+- The production-cost savings eliminate DWL `\(a\)`
 
 ]
 
@@ -1960,17 +1969,52 @@ Suppose country `\(j\)` has both clean and dirty production
 
 --
 
-With a carbon tariff based on average intensity:
-- Export the clean stuff to country `\(i\)`
-- Consume the dirty stuff domestically
+If the tariff charges less for goods from cleaner producers:
+- Export existing clean output to country `\(i\)`
+- Sell existing dirty output domestically
 
 --
 
-No change in country `\(j\)`'s total emissions!
+Country `\(j\)`'s total emissions are unchanged if production is unchanged
 
 --
 
 This is .hi[another form of leakage]
+
+---
+count: false
+
+# Resource shuffling
+
+The US proposals CCA and FPFA use average intensity measures for imports
+
+--
+
+- FPFA: generally each product's average intensity in the exporting country
+- CCA: country estimates or industry averages, with approved manufacturer averages
+
+--
+
+Both allow more specific assessments, subject to safeguards
+
+--
+
+Using an unchanged national average removes the tariff saving from simply exporting cleaner output
+
+???
+
+Checked against the introduced 2025 bills on October 29, 2026
+FPFA, S 1325, proposed section 4694(b)(1) uses production weighted product averages for the country of origin
+Section 204 permits individual facility assessments for qualifying new facilities, subject to ownership or trade agreement conditions and verification
+Section 4694(d)(4) removes qualifying cleaner facilities from the remaining country's average when they receive separate treatment
+https://www.govinfo.gov/content/pkg/BILLS-119s1325is/html/BILLS-119s1325is.htm
+
+CCA, S 3523, proposed section 4691(b)(3) starts with an estimate using relative emissions per GDP and the US industry's intensity, permits reliable foreign industry data, and allows approved manufacturer data
+Manufacturer assessments aggregate commonly controlled facilities within the country, and eligibility includes restrictions on resource shuffling between firms
+https://www.govinfo.gov/content/pkg/BILLS-119s3523is/html/BILLS-119s3523is.htm
+
+The preceding frame illustrates an incentive when cleaner producers receive lower assessed intensities, not a prediction that these safeguards fail
+A fixed national average removes the tariff saving from merely changing which existing output is exported
 
 ---
 

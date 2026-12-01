@@ -1,0 +1,238 @@
+
+
+processing file: 08-slides-second-best.Rmd
+1/107                                     
+2/107 [setup]                             
+3/107 [xaringanExtra]                     
+4/107 [unnamed-chunk-1]                   
+5/107                                     
+6/107 [perf-comp-area-01]                 
+7/107                                     
+8/107 [perf-comp-area-02]                 
+9/107                                     
+10/107 [perf-comp-area-03]                 
+11/107                                     
+12/107 [perf-comp-area-04]                 
+13/107                                     
+14/107 [perf-comp-area-05]                 
+15/107                                     
+16/107 [monopoly]                          
+17/107                                     
+18/107 [monopoly2]                         
+19/107                                     
+20/107 [monopoly3]                         
+21/107                                     
+22/107 [monopoly4]                         
+23/107                                     
+24/107 [monopoly5]                         
+25/107                                     
+26/107 [monopoly6_base]                    
+27/107                                     
+28/107 [monopoly6_tax]                     
+29/107                                     
+30/107 [monopoly6_tax_gain]                
+31/107                                     
+32/107 [output]                            
+33/107                                     
+34/107 [unnamed-chunk-2]                   
+35/107                                     
+36/107 [rps-map]                           
+37/107                                     
+38/107 [intensity-market-step-01]          
+39/107                                     
+40/107 [intensity-market-step-02]          
+41/107                                     
+42/107 [intensity-market-step-03]          
+43/107                                     
+44/107 [intensity-market-step-04]          
+45/107                                     
+46/107 [intensity-market-step-05]          
+47/107                                     
+48/107 [intensity-market-step-06]          
+49/107                                     
+50/107 [intensity-market-step-07]          
+51/107                                     
+52/107 [intensity-market-step-08]          
+53/107                                     
+54/107 [intensity-market-step-09]          
+55/107                                     
+56/107 [intensity-market-step-10]          
+57/107                                     
+58/107 [intensity-market-step-11]          
+59/107                                     
+60/107 [intensity-market-step-12]          
+61/107                                     
+62/107 [intensity-market-step-13]          
+63/107                                     
+64/107 [intensity-diagram-01]              
+65/107                                     
+66/107 [intensity-diagram-02]              
+67/107                                     
+68/107 [intensity-diagram-03]              
+69/107                                     
+70/107 [intensity-diagram-04]              
+71/107                                     
+72/107 [intensity-diagram-05]              
+73/107                                     
+74/107 [intensity-diagram-06]              
+75/107                                     
+76/107 [intensity-diagram-06-feasible]     
+77/107                                     
+78/107 [intensity-diagram-07]              
+79/107                                     
+80/107 [intensity-diagram-08]              
+81/107                                     
+82/107 [intensity-diagram-09]              
+83/107                                     
+84/107 [intensity-diagram-10]              
+85/107                                     
+86/107 [intensity-fall-diagram-01]         
+87/107                                     
+88/107 [intensity-fall-diagram-02]         
+89/107                                     
+90/107 [intensity-fall-diagram-03]         
+91/107                                     
+92/107 [intensity-fall-diagram-04]         
+93/107                                     
+94/107 [intensity-fall-diagram-05]         
+95/107                                     
+96/107 [intensity-fall-diagram-06]         
+97/107                                     
+98/107 [intensity-fall-diagram-06-feasible]
+99/107                                     
+100/107 [intensity-fall-diagram-07]         
+101/107                                     
+102/107 [intensity-fall-diagram-08]         
+103/107                                     
+104/107 [intensity-fall-diagram-09]         
+105/107                                     
+106/107 [intensity-fall-diagram-10]         
+107/107                                     
+output file: 08-slides-second-best.knit.md
+
+/opt/homebrew/bin/pandoc +RTS -K512m -RTS 08-slides-second-best.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output 08-slides-second-best.html --lua-filter /opt/homebrew/lib/R/4.6/site-library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /opt/homebrew/lib/R/4.6/site-library/rmarkdown/rmarkdown/lua/latex-div.lua --lua-filter /opt/homebrew/lib/R/4.6/site-library/rmarkdown/rmarkdown/lua/table-classes.lua --wrap preserve -V 'mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML' -V 'title-slide-class=center, middle, inverse, title-slide' --standalone --section-divs --template /opt/homebrew/lib/R/4.6/site-library/xaringan/rmarkdown/templates/xaringan/resources/default.html --syntax-highlighting none --css my-css.css --css 08-second-best.css --include-in-header /var/folders/h1/4995qjjn69sdz_klqd91tbj80000gp/T//RtmpBIaVRG/rmarkdown-strc6a45be72f14.html --include-before-body /var/folders/h1/4995qjjn69sdz_klqd91tbj80000gp/T//RtmpBIaVRG/xaringanc6a47ffcd794.md --include-after-body /var/folders/h1/4995qjjn69sdz_klqd91tbj80000gp/T//RtmpBIaVRG/xaringanc6a46d8de9fc.js --variable title-slide=true --variable math=true 
+
+Output created: 08-slides-second-best.html
+
+
+processing file: 09-slides-carbon-tariffs.Rmd
+1/115                                   
+2/115 [setup]                           
+3/115 [xaringanExtra]                   
+4/115 [unnamed-chunk-1]                 
+5/115                                   
+6/115 [unnamed-chunk-2]                 
+7/115                                   
+8/115 [fig1-free-trade-curves]          
+9/115                                   
+10/115 [fig1-free-trade-world_price]     
+11/115                                   
+12/115 [fig1-free-trade-quantities]      
+13/115                                   
+14/115 [fig1-free-trade-shortfall]       
+15/115                                   
+16/115 [fig1-free-trade-imports]         
+17/115                                   
+18/115 [fig1-tariff-build-intro]         
+19/115                                   
+20/115 [fig1-tariff-build-import-price]  
+21/115                                   
+22/115 [fig1-tariff-build-domestic-price]
+23/115                                   
+24/115 [fig1-tariff-build-consumer-price]
+25/115                                   
+26/115 [fig1-tariff-build-quantities]    
+27/115                                   
+28/115 [fig1-tariff-build-imports]       
+29/115                                   
+30/115 [fig1-consumer-surplus]           
+31/115                                   
+32/115 [fig1-producer-surplus]           
+33/115                                   
+34/115 [fig1-tariff-stage3]              
+35/115                                   
+36/115 [fig1-tariff-stage3.05]           
+37/115                                   
+38/115 [fig1-tariff-stage3.1]            
+39/115                                   
+40/115 [fig1-tariff-stage4]              
+41/115                                   
+42/115 [fig1-tariff-stage5]              
+43/115                                   
+44/115 [fig2a-pollution]                 
+45/115                                   
+46/115 [fig2a-pollution-stage2]          
+47/115                                   
+48/115 [fig2a-pollution-stage3]          
+49/115                                   
+50/115 [fig2a-pollution-stage4]          
+51/115                                   
+52/115 [fig2b-world]                     
+53/115                                   
+54/115 [fig2-comparison]                 
+55/115                                   
+56/115 [fig3-unilateral]                 
+57/115                                   
+58/115 [fig3-unilateral-stage2]          
+59/115                                   
+60/115 [fig3-unilateral-stage3]          
+61/115                                   
+62/115 [fig3-unilateral-stage4]          
+63/115                                   
+64/115 [fig3-unilateral-stage6]          
+65/115                                   
+66/115 [fig3-unilateral-stage7]          
+67/115                                   
+68/115 [fig3-unilateral-stage8]          
+69/115                                   
+70/115 [fig3-unilateral-stage9]          
+71/115                                   
+72/115 [fig3-unilateral-stage10]         
+73/115                                   
+74/115 [fig4-tax-only-stage1]            
+75/115                                   
+76/115 [fig4-tax-only-stage2]            
+77/115                                   
+78/115 [fig4-tax-tariff-stage2]          
+79/115                                   
+80/115 [fig4-tax-tariff-stage2.1]        
+81/115                                   
+82/115 [fig4-tax-tariff-stage3]          
+83/115                                   
+84/115 [fig4-tax-tariff-stage4]          
+85/115                                   
+86/115 [fig4-tax-tariff-stage4.1]        
+87/115                                   
+88/115 [ct-numeric-example-data]         
+89/115                                   
+90/115 [unnamed-chunk-3]                 
+91/115                                   
+92/115 [fig5-tariff-alone-stage1]        
+93/115                                   
+94/115 [fig5-tariff-alone-stage2]        
+95/115                                   
+96/115 [fig5-tariff-alone-stage3]        
+97/115                                   
+98/115 [fig5-tariff-alone-stage4]        
+99/115                                   
+100/115 [fig5-tariff-alone-stage5]        
+101/115                                   
+102/115 [fig5-tariff-alone-stage5.1]      
+103/115                                   
+104/115 [fig6-world-tax]                  
+105/115                                   
+106/115 [fig6-world-tax.1]                
+107/115                                   
+108/115 [fig6-world-tax.2]                
+109/115                                   
+110/115 [fig6-world-tax-stage2]           
+111/115                                   
+112/115 [fig6-world-tax-stage3]           
+113/115                                   
+114/115 [unnamed-chunk-4]                 
+115/115                                   
+output file: 09-slides-carbon-tariffs.knit.md
+
+/opt/homebrew/bin/pandoc +RTS -K512m -RTS 09-slides-carbon-tariffs.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output 09-slides-carbon-tariffs.html --lua-filter /opt/homebrew/lib/R/4.6/site-library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /opt/homebrew/lib/R/4.6/site-library/rmarkdown/rmarkdown/lua/latex-div.lua --lua-filter /opt/homebrew/lib/R/4.6/site-library/rmarkdown/rmarkdown/lua/table-classes.lua --wrap preserve -V 'mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML' -V 'title-slide-class=center, middle, inverse, title-slide' --standalone --section-divs --template /opt/homebrew/lib/R/4.6/site-library/xaringan/rmarkdown/templates/xaringan/resources/default.html --syntax-highlighting none --css my-css.css --include-in-header /var/folders/h1/4995qjjn69sdz_klqd91tbj80000gp/T//RtmpBIaVRG/rmarkdown-strc6a471d7b76c.html --include-before-body /var/folders/h1/4995qjjn69sdz_klqd91tbj80000gp/T//RtmpBIaVRG/xaringanc6a4c1c908b.md --include-after-body /var/folders/h1/4995qjjn69sdz_klqd91tbj80000gp/T//RtmpBIaVRG/xaringanc6a426c3f92f.js --variable title-slide=true --variable math=true 
+
+Output created: 09-slides-carbon-tariffs.html

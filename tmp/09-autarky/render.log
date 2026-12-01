@@ -1,0 +1,125 @@
+
+
+processing file: 09-slides-carbon-tariffs.Rmd
+1/117                                   
+2/117 [setup]                           
+3/117 [xaringanExtra]                   
+4/117 [unnamed-chunk-1]                 
+5/117                                   
+6/117 [unnamed-chunk-2]                 
+7/117                                   
+8/117 [fig1-free-trade-curves]          
+9/117                                   
+10/117 [fig1-free-trade-world_price]     
+11/117                                   
+12/117 [fig1-free-trade-autarky]         
+13/117                                   
+14/117 [fig1-free-trade-quantities]      
+15/117                                   
+16/117 [fig1-free-trade-shortfall]       
+17/117                                   
+18/117 [fig1-free-trade-imports]         
+19/117                                   
+20/117 [fig1-tariff-build-intro]         
+21/117                                   
+22/117 [fig1-tariff-build-import-price]  
+23/117                                   
+24/117 [fig1-tariff-build-domestic-price]
+25/117                                   
+26/117 [fig1-tariff-build-consumer-price]
+27/117                                   
+28/117 [fig1-tariff-build-quantities]    
+29/117                                   
+30/117 [fig1-tariff-build-imports]       
+31/117                                   
+32/117 [fig1-consumer-surplus]           
+33/117                                   
+34/117 [fig1-producer-surplus]           
+35/117                                   
+36/117 [fig1-tariff-stage3]              
+37/117                                   
+38/117 [fig1-tariff-stage3.05]           
+39/117                                   
+40/117 [fig1-tariff-stage3.1]            
+41/117                                   
+42/117 [fig1-tariff-stage4]              
+43/117                                   
+44/117 [fig1-tariff-stage5]              
+45/117                                   
+46/117 [fig2a-pollution]                 
+47/117                                   
+48/117 [fig2a-pollution-stage2]          
+49/117                                   
+50/117 [fig2a-pollution-stage3]          
+51/117                                   
+52/117 [fig2a-pollution-stage4]          
+53/117                                   
+54/117 [fig2b-world]                     
+55/117                                   
+56/117 [fig2-comparison]                 
+57/117                                   
+58/117 [fig3-unilateral]                 
+59/117                                   
+60/117 [fig3-unilateral-stage2]          
+61/117                                   
+62/117 [fig3-unilateral-stage3]          
+63/117                                   
+64/117 [fig3-unilateral-stage4]          
+65/117                                   
+66/117 [fig3-unilateral-stage6]          
+67/117                                   
+68/117 [fig3-unilateral-stage7]          
+69/117                                   
+70/117 [fig3-unilateral-stage8]          
+71/117                                   
+72/117 [fig3-unilateral-stage9]          
+73/117                                   
+74/117 [fig3-unilateral-stage10]         
+75/117                                   
+76/117 [fig4-tax-only-stage1]            
+77/117                                   
+78/117 [fig4-tax-only-stage2]            
+79/117                                   
+80/117 [fig4-tax-tariff-stage2]          
+81/117                                   
+82/117 [fig4-tax-tariff-stage2.1]        
+83/117                                   
+84/117 [fig4-tax-tariff-stage3]          
+85/117                                   
+86/117 [fig4-tax-tariff-stage4]          
+87/117                                   
+88/117 [fig4-tax-tariff-stage4.1]        
+89/117                                   
+90/117 [ct-numeric-example-data]         
+91/117                                   
+92/117 [unnamed-chunk-3]                 
+93/117                                   
+94/117 [fig5-tariff-alone-stage1]        
+95/117                                   
+96/117 [fig5-tariff-alone-stage2]        
+97/117                                   
+98/117 [fig5-tariff-alone-stage3]        
+99/117                                   
+100/117 [fig5-tariff-alone-stage4]        
+101/117                                   
+102/117 [fig5-tariff-alone-stage5]        
+103/117                                   
+104/117 [fig5-tariff-alone-stage5.1]      
+105/117                                   
+106/117 [fig6-world-tax]                  
+107/117                                   
+108/117 [fig6-world-tax.1]                
+109/117                                   
+110/117 [fig6-world-tax.2]                
+111/117                                   
+112/117 [fig6-world-tax-stage2]           
+113/117                                   
+114/117 [fig6-world-tax-stage3]           
+115/117                                   
+116/117 [unnamed-chunk-4]                 
+117/117                                   
+output file: 09-slides-carbon-tariffs.knit.md
+
+/opt/homebrew/bin/pandoc +RTS -K512m -RTS 09-slides-carbon-tariffs.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output 09-slides-carbon-tariffs.html --lua-filter /opt/homebrew/lib/R/4.6/site-library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /opt/homebrew/lib/R/4.6/site-library/rmarkdown/rmarkdown/lua/latex-div.lua --lua-filter /opt/homebrew/lib/R/4.6/site-library/rmarkdown/rmarkdown/lua/table-classes.lua --wrap preserve -V 'mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML' -V 'title-slide-class=center, middle, inverse, title-slide' --standalone --section-divs --template /opt/homebrew/lib/R/4.6/site-library/xaringan/rmarkdown/templates/xaringan/resources/default.html --syntax-highlighting none --css my-css.css --include-in-header /var/folders/h1/4995qjjn69sdz_klqd91tbj80000gp/T//RtmprX51Uu/rmarkdown-str32262681da9e.html --include-before-body /var/folders/h1/4995qjjn69sdz_klqd91tbj80000gp/T//RtmprX51Uu/xaringan32262fa14541.md --include-after-body /var/folders/h1/4995qjjn69sdz_klqd91tbj80000gp/T//RtmprX51Uu/xaringan322666121ec1.js --variable title-slide=true --variable math=true 
+
+Output created: 09-slides-carbon-tariffs.html

@@ -162,3 +162,15 @@ Do not edit manually unless you are intentionally maintaining the template. -->
 - Action: Keep background and policy detail on separate replacement frames when the shared 32px text would otherwise crowd the slide
 - Scope: User presents lecture HTML in Safari, prefer a fresh filename and constrained baseline H.264/AAC MP4 when replacing a video that plays audio without a picture
 - Check: A successful ffmpeg decode does not confirm Safari playback, distinguish the file checks from a browser playback check
+
+[LEARN:slide-prose-punctuation]
+- Date: 2026-11-05
+- Trigger: User corrected punctuation added to LN10
+- Right: Omit sentence-ending periods and semicolons in lecture slide prose
+- Scope: Slide prose, preserve decimal points in numeric values and required code syntax
+
+[LEARN:slide-figure-annotations]
+- Date: 2026-11-05
+- Trigger: LN10 visual cleanup removed benchmark labels and crowded the slide
+- Right: Preserve informative benchmark lines and annotations when restyling plots
+- Check: Inspect the rendered figure and budget space for the slide title and prose, a successful R render does not establish that the slide fits

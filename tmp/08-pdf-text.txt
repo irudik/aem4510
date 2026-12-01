@@ -1,0 +1,609 @@
+Lecture 08
+Multiple Market Failures and Second-Best Policies
+Ivan Rudik
+AEM 4510
+
+Roadmap
+1. What happens when we have another market failure like market power?
+2. How do second-best policies like output taxes or intensity standards
+work?
+2 / 63
+
+Market power and pollution
+
+Market power
+Lets consider two extreme cases to understand whether and how market
+power matters
+1. Perfect competition
+2. Monopoly
+In both cases we will assume that:
+1. Marginal costs of production are constant 
+2. Emissions are perfectly proportional to output, so each additional unit of
+output creates the same marginal damage and gives us constant social
+marginal cost 
+MC
+SMC= MC+MD
+4 / 63
+
+A tax of  moves
+output from  to 
+Track the welfare effects using
+areas A, B, and C
+Perfect competition
+SMC−MC
+q0 q∗
+5 / 63
+
+A tax of  moves
+output from  to 
+Loss in CS: 
+Perfect competition
+SMC−MC
+q0 q∗
+−(A+B)
+6 / 63
+
+A tax of  moves
+output from  to 
+Loss in CS: 
+Avoided damages: 
+Perfect competition
+SMC−MC
+q0 q∗
+−(A+B)
+B+C
+7 / 63
+
+A tax of  moves
+output from  to 
+Loss in CS: 
+Avoided damages: 
+Tax revenue: 
+Perfect competition
+SMC−MC
+q0 q∗
+−(A+B)
+B+C
+A
+8 / 63
+
+A tax of  moves
+output from  to 
+Loss in CS: 
+Avoided damages: 
+Tax revenue: 
+Net gain:
+Perfect competition
+SMC−MC
+q0 q∗
+−(A+B)
+B+C
+A
+−(A+B)+ (B+C)+A= C
+9 / 63
+
+Monopoly
+Now consider a monopolist with the same marginal cost and marginal
+damage structure
+What is the difference with a monopolist?
+The monopolist can set the price
+This means that the MR curve lies beneath the demand curve
+Why?
+The monopolist accounts for how additional output lowers the market price
+on inframarginal units
+10 / 63
+
+The socially efﬁcient allocation is
+where social marginal cost is equal
+to the social marginal beneﬁt
+This is where SMC crosses the
+demand curve: 
+What is the welfare outcome under
+the unregulated monopolist
+outcome?
+Monopoly
+(q∗,p∗)
+11 / 63
+
+In the absence of regulation, the
+monopolist maximizes proﬁt where
+MR = MC: 
+This results in deadweight loss
+equal to the red area
+Now what happens if we set a
+Pigouvian tax equal to marginal
+damage?
+Monopoly
+(qm,pm)
+12 / 63
+
+The Pigouvian tax restricts output
+even more, adding deadweight
+loss equal to the blue area on top
+of the deadweight loss in the red
+area
+The tax actually made us worse off
+by the blue area!
+Why?
+Monopoly
+13 / 63
+
+We now have two market failures:
+1. Market power
+2. Pollution externality
+Monopoly
+14 / 63
+
+We now have two market failures:
+1. Market power
+2. Pollution externality
+With market power, the unregulated
+equilibrium quantity is too low
+Monopoly
+15 / 63
+
+We now have two market failures:
+1. Market power
+2. Pollution externality
+With market power, the unregulated
+equilibrium quantity is too low
+With a pollution externality, the
+unregulated equilibrium quantity is
+too high
+Monopoly
+16 / 63
+
+They have opposing forces on
+quantities, so the market failures
+offset each other (partially)
+Monopoly
+17 / 63
+
+They have opposing forces on
+quantities, so the market failures
+offset each other (partially)
+This means that if we fully correct
+the pollution externality, we no
+longer get the off-setting beneﬁt
+and have the full welfare cost of
+market power
+Monopoly
+18 / 63
+
+What is the actual optimal thing to
+do here?
+Monopoly
+19 / 63
+
+What is the actual optimal thing to
+do here?
+subsidize output at rate  so
+ crosses  at 
+Monopoly
+s
+MC−s MR q∗
+20 / 63
+
+What is the actual optimal thing to
+do here?
+subsidize output at rate  so
+ crosses  at 
+In this example, the market power
+externality dominates the pollution
+externality: we need to increase
+output
+Monopoly
+s
+MC−s MR q∗
+21 / 63
+
+Monopoly
+What did we learn?
+With multiple market failures we don't necessarily want to fully correct for a
+single market failure
+In this example we actually wanted to do the opposite of what you likely
+thought
+You can always draw this example in a different way where you should tax
+output
+You just need marginal damages to be sufﬁciently large relative to the
+market power effect on quantity 22 / 63
+
+What if marginal damages are
+larger?
+Suppose SMC is high enough that
+demand and SMC intersect to the
+left of 
+Monopoly
+qm
+23 / 63
+
+What if marginal damages are
+larger?
+Suppose SMC is high enough that
+demand and SMC intersect to the
+left of 
+Then the efﬁcient quantity is lower
+than monopoly output: 
+Monopoly
+qm
+q∗ < qm
+24 / 63
+
+What if marginal damages are
+larger?
+Suppose SMC is high enough that
+demand and SMC intersect to the
+left of 
+Then the efﬁcient quantity is lower
+than monopoly output: 
+Monopoly
+qm
+q∗ < qm
+25 / 63
+
+Policy implication ﬂips: tax output
+at rate  so  crosses  at
+Monopoly
+t MC+t MR
+q∗
+26 / 63
+
+Policy implication ﬂips: tax output
+at rate  so  crosses  at
+Welfare gain from this correction is
+the reduction in overproduction
+between  and 
+Monopoly
+t MC+t MR
+q∗
+qm q∗
+27 / 63
+
+Monopoly: more generally
+This was a special case: marginal damage from output was constant
+When emissions and output are separate choices, both market failures
+remain
+We can no longer write  or marginal damage as a function of
+output alone
+A pollution tax/subsidy alone cannot correct both market failures
+E= f(q)
+28 / 63
+
+Monopoly: more generally
+Typically we must follow the Tinbergen rule: you need as many policy
+instruments as you have market failures to achieve the efﬁcient outcome
+What does that mean here?
+We need:
+1. Pollution tax
+2. Output subsidy
+The tax incentivizes abatement, the subsidy incentivizes production
+29 / 63
+
+Output taxes
+Sometimes emission taxes and abatement subsidies are difﬁcult to
+administer because monitoring is hard
+What can we do instead?
+We can tax the output of the production process
+e.g. tax on electricity, cement
+Will this be efﬁcient?
+If so, what assumptions do we need about the production process?
+30 / 63
+
+Assume emissions are proportional
+to output
+And MD is constant
+The ﬁrm chooses to produce/emit
+at  in the unregulated equilibrium
+If we tax output equal to MD we
+can achieve the socially optimal
+allocation 
+Output taxes
+qu
+q∗
+31 / 63
+
+An output tax can be efﬁcient, if we
+assume that emissions are
+proportional to output
+Now let's break the link between
+output and emissions by writing
+down a slightly more complicated
+model where the ﬁrm chooses
+emissions and output separately
+Output taxes
+32 / 63
+
+Output taxes, part two
+Here's our model:
+Production uses labor  and energy : 
+Labor costs  per unit and energy costs  per unit
+The ﬁrm receives a price  per unit of output
+1 unit of energy causes 1 unit of emissions, with marginal damage  per
+unit of emissions
+The key point is that the ﬁrm can adjust  and  separately
+What does an output tax  do versus a regular emission tax ?
+L EQ= f(L,E)
+w r
+p
+d
+L E
+τo τe
+33 / 63
+
+Output taxes, part two
+The regulator wants the ﬁrm to internalize its social costs:
+The ﬁrst-order conditions for a socially efﬁcient allocation of  and  are:
+For a social optimum, labor is priced at its private cost, but emissions must
+face the extra damage term 
+maxL,Epf(L,E)−wL−rE−dE
+L E
+p = w p = r+d∂f(L,E)
+∂L
+∂f(L,E)
+∂E
+d
+34 / 63
+
+Output taxes, part two
+The ﬁrm's problem for the output tax is:
+The ﬁrm's proﬁt-maximizing choices are given by the ﬁrst-order conditions:
+What do these conditions mean?
+maxL,E(p−τo)f(L,E)−wL−rE
+(p−τo) = w (p−τo) = r∂f(L,E)
+∂L
+∂f(L,E)
+∂E
+35 / 63
+
+Output taxes, part two
+The output tax reduces the value of the marginal product of both inputs
+Rearranging the labor condition gives:
+So the output tax implicitly taxes clean labor too, which is not efﬁcient
+p = w+τo
+∂f(L,E)
+∂L
+∂f(L,E)
+∂L
+36 / 63
+
+Output taxes, part two
+How does this compare to a pure emission tax?
+The ﬁrm's problem when facing an emission tax is:
+The ﬁrm's proﬁt-maximizing choices are given by the ﬁrst-order conditions:
+A tax of  can achieve the efﬁcient allocation!
+maxL,Epf(L,E)−wL− (r+τe)E
+p = w p = r+τe
+∂f(L,E)
+∂L
+∂f(L,E)
+∂E
+τe= d
+37 / 63
+
+Output taxes takeaways
+If emissions are perfectly determined by output, we can use output taxes to
+achieve the efﬁcient outcome
+If emissions can be chosen separately from outcome by the ﬁrm, this is no
+longer true
+In this case an output tax incorrectly taxes our clean inputs
+38 / 63
+
+Intensity standards
+Another common second-best policy is an intensity standard
+Instead of pricing each unit of emissions directly, the regulator sets an
+emissions rate per unit of output
+These policies are common when direct emissions monitoring is difﬁcult but
+output composition is observable
+39 / 63
+
+Intensity standards: RPS example
+40 / 63
+
+Intensity standards: the constraint
+Suppose we have a high-emissions product  and a lower-emissions
+product 
+An intensity standard can be written as:
+ and  are emissions coefﬁcients: each unit of  emits  units and
+each unit of  emits  units
+ is the policy target: the maximum average emissions rate per unit of
+total output
+Usually , so  is dirtier than the standard while  is cleaner
+ h h d d
+H
+L
+≤ σβHQH+βLQL
+QH+QL
+βH βL H βH
+L βL
+σ
+βH> σ> βL H L 41 / 63
+
+Intensity standards: ﬁrm's problem
+Suppose the ﬁrm takes output prices  and  as given
+Its private problem is:
+subject to the intensity standard:
+pH pL
+maxQH,QL
+π(QH,QL)= pHQH+pLQL−CH(QH)−CL(QL)
+≤ σβHQH+βLQL
+QH+QL
+42 / 63
+
+Intensity standards: Lagrangian setup
+Rewrite the constraint as:
+The Lagrangian is:
+with ; if the standard binds,  is the shadow value of relaxing it
+σ(QH+QL)−βHQH−βLQL≥ 0
+L= pHQH+pLQL−CH(QH)−CL(QL)+λ[σ(QH+QL)−βHQH−βLQL]
+λ≥ 0 λ
+43 / 63
+
+Intensity standards: ﬁrm incentives
+Taking ﬁrst-order conditions from the Lagrangian gives:
+If , the policy creates an implicit tax on that output
+If , the policy creates an implicit subsidy on that output
+pi= MCi(Qi)+λ(βi−σ), i∈ {H,L}
+βi> σ
+βi< σ
+44 / 63
+
+Intensity standards: equivalent policy mix
+Rewrite the wedge term as:
+An emissions tax of  per unit of emissions costs  per unit of output, so
+dirtier goods pay more
+An output subsidy of  per unit is the same for every good, regardless of
+λ(βi−σ)= λβi
+em issions tax piece
+− λσ
+output subsidy piece
+λ λβi
+λσ
+βi
+45 / 63
+
+Intensity standards: cleaner is not clean
+Suppose , , and 
+Then the policy wedges are:
+for :  (implicit tax)
+for :  (implicit subsidy)
+The lower-intensity good still pollutes, but it can get subsidized anyway
+That is the core problem: we generally do not want to subsidize positive
+emissions
+βH= 1.0βL= 0.4 σ= 0.6
+Hλ(1.0− 0.6)= +0.4λ
+Lλ(0.4− 0.6)= −0.2λ
+46 / 63
+
+Intensity standards: baseline DWL
+The cleaner good also pollutes, so  has a baseline DWL too
+L
+47 / 63
+
+Intensity standards: the implicit subsidy
+Output rises from  to , farther from 
+q0L qISL q∗L
+48 / 63
+
+Intensity standards: baseline DWL
+The red triangles show the DWL before the standard
+49 / 63
+
+Intensity standards: DWL after the standard
+In , the larger blue triangle shows DWL rising with the implicit subsidy
+L
+50 / 63
+
+Intensity standards: why DWL changes
+Since DWL increases for , we can't achieve the efﬁcient outcome
+L
+51 / 63
+
+Why this is second-best
+An emissions tax prices all emissions at the same marginal damage
+An intensity standard instead mixes:
+an implicit tax on dirtier output
+an implicit subsidy on cleaner output
+So it can improve on no policy, but usually cannot hit the socially optimal
+allocation
+52 / 63
+
+Intensity standards: scale vs composition
+The policy helps on composition: ﬁrms shift away from dirtier output
+But it can hurt on scale: the implicit output subsidy encourages more total
+production
+Total emissions are:
+So total emissions can rise if the scale effect dominates the composition
+effect
+E= βHQH+βLQL
+53 / 63
+
+A is the unregulated proﬁt-
+maximizing choice
+It maximizes proﬁt, ignoring
+emissions damages
+Moving away from A lowers proﬁt
+Intensity standards: perverse incentives
+54 / 63
+
+Above the red line: more
+emissions than A
+Below the line: fewer emissions
+The shaded region has 
+Intensity standards: perverse incentives
+E> K
+55 / 63
+
+C is the regulated proﬁt-
+maximizing choice
+The highest attainable iso-proﬁt
+curve is tangent to the standard at
+C
+C lies above the red line: emissions
+increase
+Intensity standards: perverse incentives
+56 / 63
+
+Tall ovals mean expanding cleaner
+output reduces proﬁt less than an
+equal cut in dirty output
+Here, total output rises while
+emissions intensity falls
+Intensity standards: intuition
+57 / 63
+
+At C, the purple emissions line lies
+above A's red line
+Extra emissions from  exceed the
+savings from 
+Total emissions rise even though
+intensity falls
+Intensity standards: intuition
+L
+H
+58 / 63
+
+A is the unregulated proﬁt-
+maximizing choice
+It maximizes proﬁt, ignoring
+emissions damages
+Moving away from A lowers proﬁt
+Intensity standards: emissions can fall
+59 / 63
+
+Above the red line: more
+emissions than A
+Below the line: fewer emissions
+The shaded region has 
+Intensity standards: emissions can fall
+E> K
+60 / 63
+
+C is the regulated proﬁt-
+maximizing choice
+The highest attainable iso-proﬁt
+curve is tangent to the standard at
+C
+C lies below the red line: emissions
+decrease
+Intensity standards: emissions can fall
+61 / 63
+
+Fatter ovals make cutting dirty
+output less costly relative to
+expanding cleaner output
+Here, the shift toward cleaner
+output dominates the increase in
+total output
+Intensity standards: emissions fall
+62 / 63
+
+At C, the purple emissions line lies
+below A's red line
+Emissions saved from  exceed
+the extra emissions from 
+Total emissions fall along with
+emissions intensity
+Intensity standards: emissions fall
+H
+L
+63 / 63

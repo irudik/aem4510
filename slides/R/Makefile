@@ -11,3 +11,7 @@ test-08-rps: 08-rps-figures.R ../files/08-rps-targets-june-2026.xlsx ../files/08
 .PHONY: test-09
 test-09: 09-carbon-tariffs-figures.R
 	Rscript -e 'source("09-carbon-tariffs-figures.R"); test_ct_module_one_figures()'
+
+.PHONY: test-10
+test-10: 10-nascar-figures.R 10-test-nascar-figures.R ../data/10-florida-nascar.csv ../data/TRI_2005_US.csv ../10-slides-econometrics.Rmd
+	Rscript 10-test-nascar-figures.R

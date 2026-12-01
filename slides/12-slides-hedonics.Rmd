@@ -42,44 +42,16 @@ xaringanExtra::use_xaringan_extra(c("panelset", "webcam"))
 xaringanExtra::style_panelset(panel_tab_color_active = "red")
 ```
 ```{r themes}
-red_pink <- "#e64173"
-# A blank theme for ggplot
-theme_empty <- theme_minimal() +
+hedonic_plot_theme = theme_minimal(base_size = 24) +
   theme(
-    legend.position = "none",
-    title = element_text(size = 24),
-    axis.text.x = element_text(size = 24), axis.text.y = element_text(size = 24, color = "#ffffff"),
-    axis.title.x = element_text(size = 24), axis.title.y = element_text(size = 24),
-    panel.grid.minor.x = element_blank(), panel.grid.major.y = element_blank(),
-    panel.grid.minor.y = element_blank(), panel.grid.major.x = element_blank(),
-    panel.background = element_rect(fill = "#ffffff", colour = NA),
-    plot.background = element_rect(fill = "#ffffff", colour = NA),
-    axis.line = element_line(colour = "black"), axis.ticks = element_line(),
+    plot.title = element_text(size = 24),
+    axis.text = element_text(size = 24),
+    axis.title = element_text(size = 24),
+    axis.line = element_line(colour = "black"),
+    panel.grid = element_blank(),
+    panel.background = element_rect(fill = "white", colour = NA),
+    plot.background = element_rect(fill = "white", colour = NA)
   )
-theme_blank <- theme_minimal() +
-  theme(
-    legend.position = "none",
-    title = element_text(size = 24),
-    axis.text.x = element_blank(), axis.text.y = element_blank(),
-    axis.title.x = element_blank(), axis.title.y = element_blank(),
-    panel.grid.minor.x = element_blank(), panel.grid.major.y = element_blank(),
-    panel.grid.minor.y = element_blank(), panel.grid.major.x = element_blank(),
-    panel.background = element_rect(fill = "#ffffff", colour = NA),
-    plot.background = element_rect(fill = "#ffffff", colour = NA),
-    axis.line = element_blank(), axis.ticks = element_blank(),
-  ) 
-theme_regular <- 
-  theme_minimal() +
-  theme(
-    legend.position = "none",
-    title = element_text(size = 24),
-    axis.text.x = element_text(size = 24), axis.text.y = element_text(size = 24),
-    axis.title.x = element_text(size = 24), axis.title.y = element_text(size = 24),
-    panel.grid.minor.x = element_blank(), panel.grid.minor.y = element_blank(),
-    panel.grid.major.x = element_blank(), axis.ticks = element_line(),  axis.line = element_line(),
-    panel.background = element_rect(fill = "#ffffff", colour = NA),
-    plot.background = element_rect(fill = "#ffffff", colour = NA)
-  ) 
 ```
 
 ---
@@ -224,19 +196,19 @@ local_video("videos/12-hedonics-superfund.mp4")
 
 # Superfund
 
-Congress passes Comprehensive Environmental Response, Compensation, and Liability Act (“Superfund”) in 1980
+Congress created Superfund in 1980 to address hazardous waste sites nationwide.
 
 --
 
-Located and analyzed hazardous waste sites nation-wide
+By the end of fiscal year 2025, EPA had completed 55,630 site assessments to determine where further action was needed.
 
 --
 
-Since then, the EPA has identified more than 47,000 hazardous waste sites that potentially require some sort of cleanup action
+At that point, 1,343 sites were on EPA’s National Priorities List for cleanup. [EPA](https://www.epa.gov/superfund/superfund-remedial-annual-accomplishments-metrics-fiscal-year-2025)
 
 --
 
-By 2005: $35 billion in federal funding has been spent at roughly 800 sites
+From fiscal years 1996 through 2024, EPA spent $25.8 billion (in 2024 dollars) at nonfederal sites on the National Priorities List. [GAO](https://www.gao.gov/products/gao-27-107925)
 
 ---
 
@@ -246,7 +218,7 @@ By 2005: $35 billion in federal funding has been spent at roughly 800 sites
 
 --
 
-Even before the budget crisis in Washington, there were many calls for an evaluation of the costs and the benefits of the program 
+There were many calls for an evaluation of the costs and the benefits of the program
 
 --
 
@@ -274,6 +246,7 @@ Main idea: Take two otherwise very similar houses: one in a neighborhood surroun
 
 How do their prices differ?
 
+---
 
 # The hedonic method
 
@@ -401,20 +374,20 @@ Here we will assume the supply of houses is fixed in the short run so the price 
 
 
 .pull-left[
-```{r price_fct, echo = FALSE, fig.show = 'hide', warning = F}
-logx <- function(x) -x^2 + 4*x + 1
+```{r price_fct, echo = FALSE, fig.width = 7, fig.height = 5, dpi = 300, out.width = "100%", fig.alt = "Property prices rise with environmental quality at a decreasing rate."}
+property_price = function(q) 1 + 4 * q - q^2
 
 ggplot() +
-  stat_function(fun = logx, color = "darkslategray", size = 1.5, linetype = "solid") +
-  theme_regular +
-  labs(x = "Quantity of Environmental good (q)",
-       y = "Price of Property (100,000 $)",
-       title = "The Hedonic Price Curve") +
-  scale_x_continuous(limits = c(0,2), breaks = scales::pretty_breaks()) +
-  scale_y_continuous(limits = c(0,6), breaks = scales::pretty_breaks())
-
+  stat_function(fun = property_price, color = "#ca5670", linewidth = 1.6) +
+  scale_x_continuous(limits = c(0, 2), breaks = seq(0, 2, 0.5)) +
+  scale_y_continuous(limits = c(0, 6), breaks = seq(0, 6, 2)) +
+  labs(
+    title = "Hedonic price curve",
+    x = "Environmental quality (q)",
+    y = "Property price ($100,000s)"
+  ) +
+  hedonic_plot_theme
 ```
-![hedonic price curves slope up at a decreasing rate](`r knitr::fig_chunk("price_fct", "png")`)
 ]
 
 .pull-right[
@@ -436,21 +409,21 @@ Analogous to regular demand curves holding income fixed
 
 
 .pull-left[
-```{r implicit_price, echo = FALSE, fig.show = 'hide', warning = F}
-logx <- function(x) x^2 + -4*x + 5
+```{r implicit_price, echo = FALSE, fig.width = 7, fig.height = 5, dpi = 300, out.width = "100%", fig.alt = "The implicit price falls as environmental quality increases."}
+# The implicit price is the slope of the price curve, holding housing characteristics fixed.
+implicit_price = function(q) 4 - 2 * q
 
 ggplot() +
-  stat_function(fun = logx, color = "darkslategray", size = 1.5, linetype = "solid") +
-  theme_minimal() +
-  theme_regular +
-  labs(x = "Quantity of Environmental good (q)",
-       y = "Implicit Price of q ($)",
-       title = "The Implicit Price Curve") +
-  scale_x_continuous(limits = c(0,1.5), breaks = scales::pretty_breaks()) +
-  scale_y_continuous(limits = c(0,6), breaks = scales::pretty_breaks())
-
+  stat_function(fun = implicit_price, color = "#2C7FB8", linewidth = 1.6) +
+  scale_x_continuous(limits = c(0, 2), breaks = seq(0, 2, 0.5)) +
+  scale_y_continuous(limits = c(0, 6), breaks = seq(0, 6, 2)) +
+  labs(
+    title = "Implicit price curve",
+    x = "Environmental quality (q)",
+    y = "Price per unit of q ($100,000s)"
+  ) +
+  hedonic_plot_theme
 ```
-![higher discount rates mean lower value](`r knitr::fig_chunk("implicit_price", "png")`)
 ]
 
 .pull-right[
@@ -738,7 +711,7 @@ Top row of the last three columns are the important ones
 
 # Superfund results
 
-Superfund cleanups had .hi[economically and statistically insignificant effects] on property values, rental rates, housing supply, population, who lives near the site: 0.7-2.7% depending on the model
+Superfund cleanups had **economically insignificant effects** on property values, rental rates, housing supply, population, who lives near the site: 0.7-2.7% depending on the model
 
 --
 

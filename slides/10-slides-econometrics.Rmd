@@ -5,7 +5,7 @@ author: Ivan Rudik
 date: AEM 4510
 output:
   xaringan::moon_reader:
-    css: ['default', 'metropolis', 'metropolis-fonts', 'my-css.css']
+    css: ['default', 'metropolis', 'metropolis-fonts', 'my-css.css', '10-econometrics.css']
     # self_contained: true
     nature:
       highlightStyle: github
@@ -86,12 +86,6 @@ xaringanExtra::style_panelset(panel_tab_color_active = "red")
 
 ---
 
-# Roadmap
-
-- Intro to regression and ordinary least squares
-
----
-
 class: inverse, center, middle
 name: tidyverse
 
@@ -135,17 +129,13 @@ We expect that GPA will rise with some variables, and decrease with others
 
 --
 
-But who needs to _expect_?
-
---
-
 We can test these hypotheses .hi[using a regression model]
 
 ---
 
 # How?
 
-We can write down a linear regression model of the relationship between GPA and (H, P, SAT, PCT):
+A linear model relates GPA to income, pollution, SAT, and study hours:
 $$ \text{GPA}_i = \beta_0 + \beta_1 I_i + \beta_2 P_i + \beta_3 \text{SAT}_i + \beta_4 H_i + \varepsilon_i $$
 
 --
@@ -158,7 +148,29 @@ The right hand side of the equals sign contains all of our .hi-red[independent v
 
 --
 
-The subscript $i$ means that the variable contains the value for some person $i$ in our dataset where $i = 1,\dots,N$
+The subscript $i$ identifies a student in our dataset
+
+
+---
+
+class: dataset-preview
+
+# What does our dataset look like?
+
+Each row is one student and each column is an observed variable
+
+| Student | GPA | Income $I$ | Pollution $P$ | SAT | Study $H$ |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 3.5 | 80 | 2.0 | 1350 | 15 |
+| 2 | 2.8 | 45 | 5.5 | 1180 | 10 |
+| 3 | 3.7 | 120 | 1.5 | 1450 | 18 |
+| 4 | 3.0 | 60 | 4.0 | 1250 | 12 |
+| 5 | 3.2 | 55 | 3.0 | 1300 | 14 |
+
+.small[Illustrative values — income in thousands of dollars per year, pollution in grams per year, study in hours per week]
+
+.small[GPA is the outcome and the other variables are predictors — coefficients and errors are not observed]
+
 
 ---
 
@@ -230,13 +242,19 @@ row = rep(1:sqrt(n_p), times = sqrt(n_p)),
 col = rep(1:sqrt(n_p), each = sqrt(n_p)),
 s1 = sample(x = c(rep(T, n_s), rep(F, n_p - n_s))),
 s2 = sample(x = c(rep(T, n_s), rep(F, n_p - n_s))),
-s3 = sample(x = c(rep(T, n_s), rep(F, n_p - n_s)))
+s3 = sample(x = c(rep(TRUE, n_s), rep(FALSE, n_p - n_s))),
+s4 = sample(x = c(rep(TRUE, n_s), rep(FALSE, n_p - n_s))),
+s5 = sample(x = c(rep(TRUE, n_s), rep(FALSE, n_p - n_s))),
+s6 = sample(x = c(rep(TRUE, n_s), rep(FALSE, n_p - n_s)))
 )
 # Regressions
 lm0 = lm(y ~ x, data = pop_df)
 lm1 = lm(y ~ x, data = filter(pop_df, s1 == T))
 lm2 = lm(y ~ x, data = filter(pop_df, s2 == T))
 lm3 = lm(y ~ x, data = filter(pop_df, s3 == T))
+lm4 = lm(y ~ x, data = filter(pop_df, s4))
+lm5 = lm(y ~ x, data = filter(pop_df, s5))
+lm6 = lm(y ~ x, data = filter(pop_df, s6))
 # Simulation
 set.seed(12468)
 sim_df = lapply(X = 1:1e3, FUN = function(x, size = n_s) {
@@ -252,7 +270,7 @@ Suppose we were only looking at GPA and pollution (lead/Pb):
 
 $$\text{GPA}_i = \beta_0 + \beta_1 P_i + \varepsilon_i $$
 
-```{R, ols vs lines 1, echo = F, dev = "svg", fig.height = 4.5, fig.width = 10, fig.align = 'center'}
+```{R, ols vs lines 1, echo = F, dev = "svg", fig.height = 4.5, fig.width = 10, fig.align = 'center', out.width = "880px"}
 ggplot(data = pop_df, aes(x = x, y = y)) +
   geom_point(size = 5, color = "darkslategray", alpha = 0.9) +
   theme_empty +
@@ -267,7 +285,7 @@ count: false
 
 For any line $\left(\hat{GPA}_i = \hat{\beta}_0 + \hat{\beta}_1 P_i\right)$
 
-```{R, vs lines 2, echo = F, dev = "svg", fig.height = 4.5, fig.width = 10, fig.align = 'center'}
+```{R, vs lines 2, echo = F, dev = "svg", fig.height = 4.5, fig.width = 10, fig.align = 'center', out.width = "880px"}
 # Define a function
 y_hat = function(x, b0, b1) {b0 + b1 * x}
 # Define line's parameters
@@ -290,7 +308,7 @@ count: false
 
 For any line $\left(\hat{GPA}_i = \hat{\beta}_0 + \hat{\beta}_1 P_i\right)$, we calculate errors: $e_i = GPA_i - \hat{GPA}_i$
 
-```{R, ols vs lines 3, echo = F, dev = "svg", fig.height = 4.5, fig.width = 10, fig.align = 'center'}
+```{R, ols vs lines 3, echo = F, dev = "svg", fig.height = 4.5, fig.width = 10, fig.align = 'center', out.width = "880px"}
 # Define a function
 y_hat = function(x, b0, b1) {b0 + b1 * x}
 # Define line's parameters
@@ -313,7 +331,7 @@ count: false
 
 For any line $\left(\hat{GPA}_i = \hat{\beta}_0 + \hat{\beta}_1 P_i\right)$, we calculate errors: $e_i = GPA_i - \hat{GPA}_i$
 
-```{R, ols vs lines 4, echo = F, dev = "svg", fig.height = 4.5, fig.width = 10, fig.align = 'center'}
+```{R, ols vs lines 4, echo = F, dev = "svg", fig.height = 4.5, fig.width = 10, fig.align = 'center', out.width = "880px"}
 # Define a function
 y_hat = function(x, b0, b1) {b0 + b1 * x}
 # Define line's parameters
@@ -336,7 +354,7 @@ count: false
 
 For any line $\left(\hat{GPA}_i = \hat{\beta}_0 + \hat{\beta}_1 P_i\right)$, we calculate errors: $e_i = GPA_i - \hat{GPA}_i$
 
-```{R, ols vs lines 5, echo = F, dev = "svg", fig.height = 4.5, fig.width = 10, fig.align = 'center'}
+```{R, ols vs lines 5, echo = F, dev = "svg", fig.height = 4.5, fig.width = 10, fig.align = 'center', out.width = "880px"}
 # Define a function
 y_hat = function(x, b0, b1) {b0 + b1 * x}
 # Define line's parameters
@@ -359,7 +377,7 @@ count: false
 
 SSE squares the errors $\left(\sum e_i^2\right)$: bigger errors get bigger penalties
 
-```{R, ols vs lines 6, echo = F, dev = "svg", fig.height = 4.5, fig.width = 10, fig.align = 'center'}
+```{R, ols vs lines 6, echo = F, dev = "svg", fig.height = 4.5, fig.width = 10, fig.align = 'center', out.width = "880px"}
 # Define a function
 y_hat = function(x, b0, b1) {b0 + b1 * x}
 # Define line's parameters
@@ -381,9 +399,9 @@ count: false
 # Simple example
 
 
-The OLS estimate is the combination of $\hat{\beta}_0$ and $\hat{\beta}_1$ that minimize SSE
+The computer fits the line for you: OLS chooses $\hat{\beta}_0$ and $\hat{\beta}_1$ to minimize SSE
 
-```{R, ols vs lines 7, echo = F, dev = "svg", fig.height = 4.5, fig.width = 10, fig.align = 'center'}
+```{R, ols vs lines 7, echo = F, dev = "svg", fig.height = 4.5, fig.width = 10, fig.align = 'center', out.width = "880px"}
 # Define a function
 y_hat = function(x, b0, b1) {b0 + b1 * x}
 # Define line's parameters
@@ -412,7 +430,7 @@ Remember: for any given $i$, we won't have that $GPA_i = \widehat{GPA}_i$, there
 
 --
 
-Why?
+Why doesn't our model fit the data perfectly?
 
 --
 
@@ -426,12 +444,14 @@ There's .hi[a lot] of other stuff that determines GPAs!
 
 --
 
-We jam all that stuff into error term $\varepsilon_i$:
+The error term represents all the stuff that determines GPA but isn't in our model
 $$ \text{GPA}_i = \beta_0 + \beta_1 I_i + \beta_2 P_i + \beta_3 \text{SAT}_i + \beta_4 H_i + \varepsilon_i $$
 
 --
 
 So $\varepsilon_i$ contains all the determinants of GPA that we aren't explicitly addressing in our model like:
+
+--
 
 - Home environment
 - Time studying
@@ -444,32 +464,19 @@ It is just a "catch-all", we don't actually know or see $\varepsilon_i$
 
 # OLS properties
 
-OLS has one .hi[very] nice property relevant for this class:
+Under the assumptions we will discuss, OLS has a useful property called .hi-blue[unbiasedness]
 
 --
 
-<center>
-.hi-blue[Unbiasedness:] $E[\hat{\beta}] = \beta$
-</center>
----
-
-# OLS properties
-
-.hi-blue[Unbiasedness:] $E[\hat{\beta}] = \beta$
-
-On average, our estimate $\hat{\beta}$ exactly equals the .hi[true] $\beta$
+If we repeatedly drew samples and estimated the model, our estimates would equal the .hi[true population coefficient] .hi-red[on average]
 
 --
 
-The key is .hi-red[on average:] we are estimating our model using only some sample of the data
+An estimate from any one sample can be too high or too low
 
 --
 
-The estimated $\beta$ won't exactly be right for the entire population, but on average, we expect it to match
-
---
-
-Let's see in an example where we only have a subsample of the full population of data
+Let's see this with samples drawn from a full population
 
 ---
 
@@ -669,6 +676,195 @@ $\widehat{\text{GPA}}_i = `r round(lm3$coefficients[1], 2)` + `r round(lm3$coeff
 ]
 
 ---
+count: false
+
+.pull-left[
+
+```{R, sample4, echo = F, fig.width = 4, fig.height = 4, fig.align = 'center', dev = "svg"}
+ggplot(data = pop_df, aes(x = row, y = col, shape = s4)) +
+geom_point(color = "darkslategray", size = 10) +
+scale_shape_manual(values = c(1, 19)) +
+theme_blank
+```
+
+.center[**Sample 4:** 10 random individuals]
+
+]
+
+.pull-right[
+
+```{R, sample4 scatter, echo = F, fig.width = 4, fig.height = 3, fig.align = 'center', dev = "svg"}
+ggplot(data = pop_df, aes(x = x, y = y)) +
+geom_abline(
+intercept = lm0$coefficients[1], slope = lm0$coefficients[2],
+color = red_pink, linewidth = 3, alpha = 0.3
+) +
+geom_point(aes(shape = s4), color = "darkslategray", size = 6) +
+geom_abline(
+intercept = lm1$coefficients[1], slope = lm1$coefficients[2],
+linewidth = 2, linetype = 2, color = "black", alpha = 0.3
+) +
+geom_abline(
+intercept = lm2$coefficients[1], slope = lm2$coefficients[2],
+linewidth = 2, linetype = 2, color = "black", alpha = 0.3
+) +
+geom_abline(
+intercept = lm3$coefficients[1], slope = lm3$coefficients[2],
+linewidth = 2, linetype = 2, color = "black", alpha = 0.3
+) +
+geom_abline(
+intercept = lm4$coefficients[1], slope = lm4$coefficients[2],
+linewidth = 2, linetype = 2, color = "black"
+) +
+scale_shape_manual(values = c(1, 19)) +
+theme_blank
+```
+
+.center[
+
+**Population relationship**
+<br>
+$\text{GPA}_i = `r round(lm0$coefficients[1], 2)` + `r round(lm0$coefficients[2], 2)` P_i + u_i$
+
+**Sample relationship**
+<br>
+$\widehat{\text{GPA}}_i = `r round(lm4$coefficients[1], 2)` + `r round(lm4$coefficients[2], 2)` P_i$
+
+]
+
+]
+
+---
+count: false
+
+.pull-left[
+
+```{R, sample5, echo = F, fig.width = 4, fig.height = 4, fig.align = 'center', dev = "svg"}
+ggplot(data = pop_df, aes(x = row, y = col, shape = s5)) +
+geom_point(color = "darkslategray", size = 10) +
+scale_shape_manual(values = c(1, 19)) +
+theme_blank
+```
+
+.center[**Sample 5:** 10 random individuals]
+
+]
+
+.pull-right[
+
+```{R, sample5 scatter, echo = F, fig.width = 4, fig.height = 3, fig.align = 'center', dev = "svg"}
+ggplot(data = pop_df, aes(x = x, y = y)) +
+geom_abline(
+intercept = lm0$coefficients[1], slope = lm0$coefficients[2],
+color = red_pink, linewidth = 3, alpha = 0.3
+) +
+geom_point(aes(shape = s5), color = "darkslategray", size = 6) +
+geom_abline(
+intercept = lm1$coefficients[1], slope = lm1$coefficients[2],
+linewidth = 2, linetype = 2, color = "black", alpha = 0.3
+) +
+geom_abline(
+intercept = lm2$coefficients[1], slope = lm2$coefficients[2],
+linewidth = 2, linetype = 2, color = "black", alpha = 0.3
+) +
+geom_abline(
+intercept = lm3$coefficients[1], slope = lm3$coefficients[2],
+linewidth = 2, linetype = 2, color = "black", alpha = 0.3
+) +
+geom_abline(
+intercept = lm4$coefficients[1], slope = lm4$coefficients[2],
+linewidth = 2, linetype = 2, color = "black", alpha = 0.3
+) +
+geom_abline(
+intercept = lm5$coefficients[1], slope = lm5$coefficients[2],
+linewidth = 2, linetype = 2, color = "black"
+) +
+scale_shape_manual(values = c(1, 19)) +
+theme_blank
+```
+
+.center[
+
+**Population relationship**
+<br>
+$\text{GPA}_i = `r round(lm0$coefficients[1], 2)` + `r round(lm0$coefficients[2], 2)` P_i + u_i$
+
+**Sample relationship**
+<br>
+$\widehat{\text{GPA}}_i = `r round(lm5$coefficients[1], 2)` + `r round(lm5$coefficients[2], 2)` P_i$
+
+]
+
+]
+
+---
+count: false
+
+.pull-left[
+
+```{R, sample6, echo = F, fig.width = 4, fig.height = 4, fig.align = 'center', dev = "svg"}
+ggplot(data = pop_df, aes(x = row, y = col, shape = s6)) +
+geom_point(color = "darkslategray", size = 10) +
+scale_shape_manual(values = c(1, 19)) +
+theme_blank
+```
+
+.center[**Sample 6:** 10 random individuals]
+
+]
+
+.pull-right[
+
+```{R, sample6 scatter, echo = F, fig.width = 4, fig.height = 3, fig.align = 'center', dev = "svg"}
+ggplot(data = pop_df, aes(x = x, y = y)) +
+geom_abline(
+intercept = lm0$coefficients[1], slope = lm0$coefficients[2],
+color = red_pink, linewidth = 3, alpha = 0.3
+) +
+geom_point(aes(shape = s6), color = "darkslategray", size = 6) +
+geom_abline(
+intercept = lm1$coefficients[1], slope = lm1$coefficients[2],
+linewidth = 2, linetype = 2, color = "black", alpha = 0.3
+) +
+geom_abline(
+intercept = lm2$coefficients[1], slope = lm2$coefficients[2],
+linewidth = 2, linetype = 2, color = "black", alpha = 0.3
+) +
+geom_abline(
+intercept = lm3$coefficients[1], slope = lm3$coefficients[2],
+linewidth = 2, linetype = 2, color = "black", alpha = 0.3
+) +
+geom_abline(
+intercept = lm4$coefficients[1], slope = lm4$coefficients[2],
+linewidth = 2, linetype = 2, color = "black", alpha = 0.3
+) +
+geom_abline(
+intercept = lm5$coefficients[1], slope = lm5$coefficients[2],
+linewidth = 2, linetype = 2, color = "black", alpha = 0.3
+) +
+geom_abline(
+intercept = lm6$coefficients[1], slope = lm6$coefficients[2],
+linewidth = 2, linetype = 2, color = "black"
+) +
+scale_shape_manual(values = c(1, 19)) +
+theme_blank
+```
+
+.center[
+
+**Population relationship**
+<br>
+$\text{GPA}_i = `r round(lm0$coefficients[1], 2)` + `r round(lm0$coefficients[2], 2)` P_i + u_i$
+
+**Sample relationship**
+<br>
+$\widehat{\text{GPA}}_i = `r round(lm6$coefficients[1], 2)` + `r round(lm6$coefficients[2], 2)` P_i$
+
+]
+
+]
+
+---
 layout: false
 class: clear, middle
 
@@ -746,6 +942,28 @@ When we take a sample and run a regression, we don't know if it's a 'good' sampl
 
 ---
 
+# Population vs sample: phone polls
+
+Suppose we use a phone poll to predict the winner of a political race
+
+--
+
+Who picks up the phone when a random number calls now?
+
+--
+
+Are the people who answer representative of the people who will vote?
+
+--
+
+If answering the phone is related to candidate preference, our poll could systematically overstate support for one candidate
+
+--
+
+Repeating the poll would not necessarily get the right answer .hi-red[on average]
+
+---
+
 # Unbiasedness
 
 For OLS to be unbiased and give us, on average, the causal effect of some X on some Y we need a few assumptions to hold
@@ -756,8 +974,8 @@ Whether or not these assumptions are true is why you often hear *correlation is 
 
 --
 
-If we want some $\hat{\beta}_1$ on a variable $x$ to be unbiased we $x$ to be .hi[uncorrelated] with the error term:
-$$E[x \varepsilon] = 0 \quad \leftrightarrow \quad \text{correlation}(x,\varepsilon) = 0$$
+If we want some $\hat{\beta}_1$ on a variable $x$ to be unbiased we need $x$ to be .hi[uncorrelated] with the error term:
+$$\text{correlation}(x,\varepsilon) = 0$$
 
 ---
 
@@ -808,7 +1026,7 @@ $$\text{GPA}_i = \beta_0 + \beta_1 \text{P}_i + \varepsilon_i$$
 
 --
 
-We want to know $\beta_1$
+We want to know $\beta_1$: how increasing lead exposure by 1 unit affects GPAs
 
 --
 
@@ -870,7 +1088,7 @@ If we just look at the effect of lead exposure on GPAs without addressing its co
 
 --
 
-This is because our data on lead exposure is also proxying for income (since $\text{correlation}(x,\varepsilon) = 0$ )
+This is because our data on lead exposure is also proxying for income (since $\text{correlation}(x,\varepsilon) \ne 0$ )
 
 --
 
@@ -910,279 +1128,286 @@ Independent variables in our model that we include to address bias are called .h
 class: inverse, center, middle
 name: r
 
-# Hands-on pollution education example
+# Lead exposure and student performance
 
 <html><div style='float:left'></div><hr color='#EB811B' size=1px width=796px></html>
 
-
----
-
-# Real pollution education example
-
-<center>
-```{r, out.width = "80%", fig.pos="c", echo = FALSE}
-knitr::include_graphics("files/10-alex-nascar.png")
+```{r nascar-setup, include = FALSE, cache = FALSE}
+source("R/10-nascar-figures.R")
+nascar_bins = nascar_bin_means(nascar_df)
+nascar_raw_fit = lm(zscore ~ nascar_lead_weighted, data = nascar_df)
 ```
-</center>
 
 ---
 
-# Real pollution education example
-
-In .hi[3 hours], one NASCAR race emits more lead than a majority of industrial facilities do in an .hi[entire year]
+# Lead exposure from NASCAR races
 
 .center[
-```{r, tri histogram, echo = F, dev = "svg", fig.width = 12, fig.height = 5, warning = FALSE, message = FALSE}
-
-tri <- read_csv("data/TRI_2005_US.csv") %>%
-  as_tibble() %>%
-  filter(str_detect(CHEMICAL, "LEAD")) %>%
-  clean_names() %>%
-  mutate(emissions = log10(x5_1_fugitive_air + x5_2_stack_air)) %>%
-  select(emissions) %>%
-  filter(!is.infinite(emissions))
-
-
-ggplot(tri) +
-  geom_histogram(aes(x = emissions), fill = "#3C93DC", color = "#3C93DC", bins = 50) +
-  geom_vline(xintercept = median(tri$emissions), color = "black", linetype = "dotdash", linewidth = 2) +
-  geom_vline(xintercept = 1.53, color = "#ff0000", linewidth = 2) +
-  geom_vline(xintercept = 1.75, color = "#FFAC0F", linetype = "longdash", linewidth = 2) +
-  geom_vline(xintercept = 6.04, color = "#FFAC0F", linetype = "longdash", linewidth = 2) +
-  annotate("text", size = 6, label = "Median Facility", x = -.2, y = 490) +
-  annotate("text", size = 6, label = "1 NASCAR Race", x = .6, y = 590, color = "#ff0000") +
-  annotate("text", size = 6, label = "1 Airport", x = 2.2, y = 590, color = "#FFAC0F") +
-  annotate("text", size = 6, label = "All Airports", x = 5.3, y = 590, color = "#FFAC0F") +
-  theme_regular +
-  labs(x = "Annual Emissions (pounds)",
-       y = "Number of Industrial Facilities") +
-  coord_cartesian(xlim = c(-4, 6.1)) +
-  scale_x_continuous(breaks = c(-4, -2, 0, 2, 4, 6),
-                     labels = c(.0001, .01, 1, 100, 10000, 1000000))
+```{r nascar-photo, out.width = "78%", echo = FALSE}
+knitr::include_graphics("files/10-alex-nascar.png")
 ```
 ]
 
 ---
 
-# We will look at Florida
+# One race releases a lot of lead
 
-<center>
-```{r, out.width = "80%", fig.pos="c", echo = FALSE}
-knitr::include_graphics("files/10-florida-map.png")
+.small[One race in .hi[3 hours] exceeds most industrial facilities in .hi[one year]]
+
+```{r tri histogram, echo = FALSE, dev = "png", dpi = 160, fig.width = 11, fig.height = 5.2, out.width = "100%", out.extra = 'style="max-height:440px;width:auto;max-width:100%;"', cache = FALSE}
+# The source has an extra empty header column, which read.csv fills without dropping rows
+nascar_emissions(read.csv("data/TRI_2005_US.csv", check.names = FALSE))
 ```
-</center>
+
 
 ---
 
-# All the data are public, you can look at scores yourself!
+# A paper mill below the NASCAR benchmark
 
-<center>
-```{r, out.width = "80%", fig.pos="c", echo = FALSE}
+```{r tri-median-facility, include = FALSE}
+tri_example_data = read.csv("data/TRI_2005_US.csv", check.names = FALSE) |>
+  janitor::clean_names() |>
+  filter(str_detect(chemical, "LEAD")) |>
+  mutate(air_emissions = x5_1_fugitive_air + x5_2_stack_air) |>
+  filter(is.finite(air_emissions), air_emissions > 0)
+tri_example_facility = tri_example_data |>
+  filter(tri_facility_id == "29411WSTVC5600A")
+stopifnot(nrow(tri_example_facility) == 2,
+  all(sort(tri_example_facility$air_emissions) == c(5.5, 7.5)),
+  all(tri_example_facility$air_emissions < 10^1.53))
+```
+
+.pull-left[
+```{r tri-median-photo, echo = FALSE, out.width = "100%", out.extra = 'style="max-height:375px;width:auto;max-width:100%;"'}
+knitr::include_graphics("files/10-tri-charleston-mill.jpg")
+```
+]
+
+.pull-right[
+.hi[North Charleston paper mill]
+
+North Charleston, South Carolina
+
+.hi-blue[`r sprintf("%.1f", min(tri_example_facility$air_emissions))`–`r sprintf("%.1f", max(tri_example_facility$air_emissions))` pounds] of lead-compound air emissions in the two 2005 TRI filings
+
+.small[One NASCAR race: about `r round(10^1.53)` pounds]
+
+.small[Photo: [The Daniel Island News](https://thedanielislandnews.com/news/westrock-close-paper-mill)]
+]
+
+---
+
+# Our example uses Florida schools
+
+<!-- Display panels A and B from the original 4500 by 3000 figure without changing its plotted data -->
+<!-- The 2007 tick is at x = 2740 and the panel B axis runs from y = 145 to y = 1395 -->
+<div style="position:relative;width:100%;aspect-ratio:4500 / 1530;overflow:hidden;margin-top:25px;">
+  <img src="files/10-florida-map.png" alt="Panel A shows Florida tracks and schools and panel B shows lead exposure by grade over time" style="display:block;width:100%;max-width:none;">
+  <svg aria-label="Average lifetime lead exposure from NASCAR in kilograms" style="position:absolute;left:33.5%;top:5%;width:3.9%;height:88%;background:white;" viewBox="0 0 70 440">
+    <text transform="translate(28 220) rotate(-90)" text-anchor="middle" font-family="Arial, sans-serif" font-size="23"><tspan x="0" dy="0">Average lifetime lead exposure</tspan><tspan x="0" dy="27">from NASCAR (kilograms)</tspan></text>
+  </svg>
+  <div style="position:absolute;left:60.889%;top:9.477%;height:81.699%;border-left:3px dashed #ca5670;"></div>
+  <div style="position:absolute;left:62%;bottom:10%;color:#ca5670;background:white;padding:2px 5px;font-size:21px;font-weight:600;">NASCAR deleads</div>
+</div>
+
+---
+
+# School test scores are publicly available
+
+.center[
+```{r nascar-scores-site, out.width = "78%", echo = FALSE}
 knitr::include_graphics("files/10-fcat-site.png")
 ```
-</center>
+]
 
 ---
 
-# Let's look at the data
+# One row is a school, grade, and year
 
-```{r, echo = FALSE, results = 'asis'}
+.small[Six observations from the dataset — values rounded for display]
+
+```{r nascar-data-table, echo = FALSE, results = 'asis'}
 nascar_df |>
-  select(school_id, school_name, grade, year, zscore, nascar_lead, industrial_lead, median_income, num_students) |>
-  slice_head(n = 10) |>
-  mutate(
-    zscore = round(zscore, 3),
-    nascar_lead = round(nascar_lead, 2),
-    industrial_lead = round(industrial_lead, 2),
-    median_income = round(median_income, 1)
-  ) |>
-  knitr::kable(
-    format = "html",
-    col.names = c("School ID", "School", "Grade", "Year", "Test avg", "NASCAR lead", "Industrial lead", "Median income", "Students")
-  ) |>
-  kableExtra::kable_styling(font_size = 18, full_width = FALSE, position = "center")
-```
-
-
----
-
-# The variables
-
-- .hi[test avg]: the school's score for the average student in terms of standard deviations above or below the state-wide average
-- .hi[nascar lead]: lifetime exposure to lead emissions from NASCAR tracks within 50 miles
-- .hi[industrial lead]: lead emissions from industrial sources (e.g. factories) within 50 miles
-- .hi[median income]: the school district's median incoe
-- .hi[num students]: the number of students at the school
-- .hi[school id, school name, grade, and year]: self-explanatory
-
----
-
-# What does the distribution of scores look like?
-
-```{r, echo = FALSE, fig.align = 'center'}
-hist(nascar_df$zscore)
-```
-
----
-
-# What about exposure to NASCAR lead
-
-.pull-left[
-```{r, echo = FALSE, fig.align = 'center'}
-hist(nascar_df$nascar_lead)
-```
-]
-.pull-right[
-
-Most schools have zero exposure
-
-Some have a lot
-
-Units are 10s of kilograms
-
-]
-
----
-
-# What is the association between lead and scores?
-
-.pull-left[
-```{r binned, echo = FALSE, fig.show = 'hide', warning = F}
-bin_df = nascar_df |>
-  mutate(
-    lead_bin = cut_interval(nascar_lead_weighted, n = 50, labels = FALSE)
-  ) |>
-  group_by(lead_bin) |>
-  summarise(
-    mean_lead = mean(nascar_lead_weighted),
-    mean_score = mean(zscore)
-  ) |>
-  ungroup()
-
-ggplot(bin_df, aes(x = mean_lead, y = mean_score)) +
-  geom_point(size = 5, color = "darkslategray") +
-  geom_smooth(formula = y ~ x, color = red_pink, method = "lm", se = FALSE) +
-  theme_regular +
-  scale_y_continuous(breaks = scales::pretty_breaks()) +
-  scale_x_continuous(breaks = scales::pretty_breaks()) +
-  labs(
-    y = "Test Score (standard deviations)",
-    x = "Lead Exposure\n(tens of weighted kilograms)"
-  )
-``` 
-
-![negatively correlated](`r knitr::fig_chunk("binned", "png")`)
-]
-
-.pull-right[
-
-Let's look at the pure correlation between test scores and lead
-
-It appears there's a .hi-red[negative] association: lead is bad for test scores
-
-
-]
-
----
-
-# What is the association between lead and scores?
-
-We can get a better sense by running a regression: 
-$$test\ avg_{sgy} = \beta_0 + \beta_1 nascar\_lead\_weighted_{sgy}$$ $(s$ is school, $g$ is grade, $y$ is year)
-
----
-
-# What is the association between lead and scores?
-
-```{r, echo = FALSE, results = 'asis'}
-lm(zscore ~ nascar_lead_weighted, nascar_df) |>
-  broom::tidy() |>
+  slice_head(n = 6) |>
   transmute(
-    Parameter = c("beta_0 (Intercept)", "beta_1 NASCAR lead"),
-    Estimate = round(estimate, 4),
-    `Std. error` = round(std.error, 4),
-    `t value` = round(statistic, 2)
+    School = school_id, Grade = grade, Year = year,
+    Score = round(zscore, 2),
+    `NASCAR lead` = round(nascar_lead_weighted, 2),
+    `Other lead` = round(industrial_lead / 1000, 1),
+    Income = round(median_income / 1000, 1)
   ) |>
-  knitr::kable(format = "html", caption = "Estimation results") |>
-  kableExtra::kable_styling(font_size = 18, full_width = FALSE, position = "center")
+  knitr::kable(format = "html", align = "r") |>
+  kableExtra::kable_styling(font_size = 24, full_width = TRUE, position = "center")
 ```
 
-What does this mean?
+.small[Score is in standard deviations and NASCAR lead is in 10 kg]
 
-An additional 10 kg of lead exposure is associated with a school having an average test score 0.004 standard deviations lower
-
----
-
-# Do we believe this number?
-
-What's a potential issue with just looking at the raw association?
-
---
-
-Schools near NASCAR tracks are probably a lot different than schools further away
-
---
-
-We want to control for things that are potentially correlated with both test scores and being close to NASCAR
-
---
-
-Two broad important things: lead emissions from other sources, socioeconomic status
+.small[Other lead is in 1,000 exposure units and income is in thousands of dollars]
 
 ---
 
-# Do we believe this number?
+# What do the variables measure?
 
-$$test\ avg_{sgy} = \beta_0 + \beta_1 nascar\_lead\_weighted_{sgy} + \beta_2 other\_lead_{sgy}  + \beta_3 income_{sgy}$$
+.hi-blue[Score] — average student performance relative to the statewide average
 
+.hi-red[Lead] — lifetime NASCAR lead exposure within 50 miles
 
-```{r, echo = FALSE, results = 'asis'}
-reg_table = tibble::tibble(
-  Parameter = c("beta_0 (Intercept)", "beta_1 NASCAR lead", "beta_2 Other lead", "beta_3 Income"),
-  Estimate = c("-0.846", "-0.0008", "-0.00000006", "0.00002"),
-  Note = c("", "(versus -0.004 above)", "(other lead = bad!)", "(rich family = good!)")
-)
+.hi[Other lead] — industrial lead exposure within 50 miles
 
-reg_table |>
-  knitr::kable(format = "html", caption = "Estimation results with controls") |>
-  kableExtra::kable_styling(font_size = 18, full_width = FALSE, position = "center")
+.hi[Income] — median household income in the school district
+
+.small[The dataset also records school identifiers, grade, year, and the number of students]
+
+---
+
+# How do test scores vary?
+
+```{r nascar-score-distribution, echo = FALSE, dev = "png", dpi = 160, fig.width = 11, fig.height = 4.6, out.width = "92%", cache = FALSE}
+nascar_distribution(nascar_df, "zscore")
 ```
 
-Controlling for other things matters: new estimate is 1/4 the size
+.small[Scores above zero indicate performance above the statewide average]
 
 ---
 
-# Why did this matter?
+# Most observations have no NASCAR lead exposure
 
-.pull-left[
-```{r income, echo = FALSE, fig.show = 'hide', warning = F}
-bin_df = nascar_df |>
-  mutate(
-    lead_bin = cut_interval(nascar_lead_weighted, n = 50, labels = FALSE)
+```{r nascar-lead-distribution, echo = FALSE, dev = "png", dpi = 160, fig.width = 11, fig.height = 4.6, out.width = "92%", cache = FALSE}
+nascar_distribution(nascar_df, "nascar_lead_weighted")
+```
+
+.small[.hi-blue[`r scales::percent(mean(nascar_df$nascar_lead_weighted == 0), accuracy = 1)`] of observations have zero NASCAR lead exposure]
+
+---
+
+# Higher lead exposure is associated with lower scores
+
+```{r binned, echo = FALSE, dev = "png", dpi = 160, fig.width = 11, fig.height = 4.6, out.width = "92%", cache = FALSE}
+nascar_association(nascar_bins, "mean_score")
+```
+
+.small[Each dot averages test scores within a lead-exposure interval]
+
+---
+
+# Estimate the association with a regression
+
+$$\text{Score}_i = \beta_0 + \beta_1\text{Lead}_i + \varepsilon_i$$
+
+$i$ is one school-grade-year observation
+
+--
+
+.hi-blue[Score] is measured in standard deviations
+
+.hi-red[Lead] is measured in units of 10 kilograms
+
+--
+
+$\beta_1$ tells us how the average score differs with one more unit of lead exposure
+
+---
+
+# Interpreting the estimated relationship
+
+```{r nascar-raw-results, echo = FALSE, results = 'asis'}
+broom::tidy(nascar_raw_fit) |>
+  transmute(
+    Term = c("Intercept", "NASCAR lead"),
+    Estimate = sprintf("%.4f", estimate),
+    `Standard error` = sprintf("%.4f", std.error)
   ) |>
-  group_by(lead_bin) |>
-  summarise(
-    mean_lead = mean(nascar_lead_weighted),
-    mean_income = mean(median_income)
-  ) |>
-  ungroup()
+  knitr::kable(format = "html", align = c("l", "r", "r")) |>
+  kableExtra::kable_styling(font_size = 28, full_width = TRUE) |>
+  kableExtra::row_spec(2, bold = TRUE, color = "#ca5670")
+```
 
-ggplot(bin_df, aes(x = mean_lead, y = mean_income)) +
-  geom_point(size = 5, color = "darkslategray") +
-  geom_smooth(formula = y ~ x, color = red_pink, method = "lm", se = FALSE) +
-  theme_regular +
-  scale_y_continuous(breaks = scales::pretty_breaks()) +
-  scale_x_continuous(breaks = scales::pretty_breaks()) +
-  labs(
-    y = "Median Income (thousands of dollars)",
-    x = "Lead Exposure\n(tens of weighted kilograms)"
-  )
-``` 
+--
 
-![negatively correlated](`r knitr::fig_chunk("income", "png")`)
-]
+An additional .hi-red[10 kg] of lead exposure is associated with a test score .hi-red[`r sprintf("%.3f", abs(coef(nascar_raw_fit)[2]))` standard deviations lower]
 
-.pull-right[
-Mainly because places with NASCAR tracks tend to be poorer
+--
 
-]
+This is an .hi[association] — we have not yet accounted for other differences across schools
+
+---
+
+# What else differs across schools?
+
+Schools near NASCAR tracks may differ from schools farther away
+
+--
+
+Other factors could be associated with .hi[both] lead exposure and test scores
+
+--
+
+Two candidates: .hi[industrial lead exposure] and .hi[family income]
+
+---
+
+# Include other lead exposure and income
+
+$$
+\begin{aligned}
+\text{Score}_i = {} & \beta_0 + \beta_1\text{Lead}_i \\
+& + \beta_2\text{Other lead}_i + \beta_3\text{Income}_i + \varepsilon_i
+\end{aligned}
+$$
+
+--
+
+We compare observations with similar industrial lead exposure and income
+
+--
+
+$\beta_1$ now describes the association between NASCAR lead and scores .hi[holding these controls fixed]
+
+---
+
+# Controls change the estimated association
+
+```{r nascar-controlled-results, echo = FALSE, results = 'asis'}
+tibble::tibble(
+  Term = c("Intercept", "NASCAR lead", "Industrial lead", "Income"),
+  `Without controls` = c(sprintf("%.4f", coef(nascar_raw_fit)[1]), sprintf("%.4f", coef(nascar_raw_fit)[2]), "—", "—"),
+  `With controls` = c("−0.846", "−0.0008", "−0.00000006", "0.00002")
+) |>
+  knitr::kable(format = "html", align = c("l", "r", "r")) |>
+  kableExtra::kable_styling(font_size = 26, full_width = TRUE) |>
+  kableExtra::row_spec(2, bold = TRUE, color = "#ca5670")
+```
+
+--
+
+.hi[The estimated NASCAR association becomes much smaller]
+
+.small[Coefficients use the original regression units for industrial lead and income]
+
+---
+
+# Why does controlling for income matter?
+
+```{r income, echo = FALSE, dev = "png", dpi = 160, fig.width = 11, fig.height = 4.6, out.width = "92%", cache = FALSE}
+nascar_association(nascar_bins, "mean_income")
+```
+
+.small[Each dot averages district income within a lead-exposure interval]
+
+---
+
+# Income helps explain the raw association
+
+Higher NASCAR lead exposure is associated with .hi[lower income]
+
+--
+
+Income is also associated with student performance
+
+--
+
+Without controlling for income, the lead coefficient can pick up .hi[both relationships]
+
+--
+
+Adding controls helps separate these relationships — a causal interpretation still requires assumptions

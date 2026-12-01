@@ -37,6 +37,13 @@ exclude: true
 
 ``` r
 if (!require("pacman")) install.packages("pacman")
+```
+
+```
+## Loading required package: pacman
+```
+
+``` r
 pacman::p_load(
   tidyverse, xaringanExtra, rlang, patchwork
 )
@@ -75,7 +82,7 @@ knitr::opts_chunk$set(
 
 # Roadmap
 
-1. .hi[Weather markets (Schlenker and Taylor, 2021):] do traders forecast weather and climate?
+1. .hi[Weather markets (Schlenker and Taylor, 2021):] do traders use weather forecasts?
 2. .hi[Discounting] 
 3. .hi[Municipal bond markets (Painter, 2020):] is sea level rise capitalized into municipal financing costs?
   - Marginal damages
@@ -101,7 +108,7 @@ The purpose of this lecture is to see whether financial markets price climate ri
 
 --
 
-Our first step: prove to ourselves that traders even recognize climate change
+Our first step: test whether traders use weather forecasts
 
 --
 
@@ -120,7 +127,7 @@ Studying the market for weather derivatives
 &lt;img src="files/16-cme-cities.png" alt="" width="700px" /&gt;
 &lt;/div&gt; 
 
-Weather derivatives are a way for weather-exposed firms to manage climate risk
+Weather derivatives are a way for weather-exposed firms to manage weather risk
 - Which kind of firms?
 
 --
@@ -165,11 +172,13 @@ How do the contracts work?
 
 --
 
-The contracts are bought and sold like regular assets, but the settlement price is explicitly based on the realized HDD/CDD and are sold in terms of months
+These contracts are bought and sold like regular assets, and the amount the seller pays the buyer depends on the actual HDD/CDD over the period covered by the contract
 
-For example for July: 
+--
 
-`$$CDD_{july} = \sum_{d=1}^{31} CDD_{july,d} = \sum_{d=1}^{31} max(0, 65 - T_{july,d})$$`
+We'll focus on contracts covering one month, for example July:
+
+`$$CDD_{july} = \sum_{d=1}^{31} CDD_{july,d} = \sum_{d=1}^{31} \max(0, T_{july,d} - 65)$$`
 
 where we sum over the days of July `\(d\)`
 
@@ -177,17 +186,19 @@ where we sum over the days of July `\(d\)`
 
 # Betting on the weather
 
-CME contracts work where the settlement price is: 20 `\(\times\)` monthly CDD/HDD
-
-They are a promise to pay, at the end of the month, 20 `\(\times\)` the *actual* CDD/HDD
+For a monthly CME contract, the seller pays the buyer 20 dollars `\(\times\)` the *actual* monthly CDD/HDD at the end of the month
 
 --
 
-If the July CDD contract is trading at 300 CDDs, the contract costs `\(20 \times 300 = 6000\)` to buy, or generates 6000 in revenue to sell
+If *actual* July CDDs are 330, the buyer's .hi[revenue] is `\(20 \times 330 = 6600\)` dollars
 
 --
 
-If *actual* July CDDs happened to be 330, a buy-side trader profits: `\(20 \times (330 - 300) = 600\)`
+If the buyer bought the contract at the 300-CDD price, the .hi[purchase cost] was `\(20 \times 300 = 6000\)` dollars
+
+--
+
+.hi[Profit] is revenue minus purchase cost: `\(6600 - 6000 = 600\)` dollars
 
     
 ---
@@ -265,7 +276,7 @@ If NYSEG sells `\(Y\)` winter HDD contracts, and the realized winter HDD is `\(H
 
 --
 
-Futures profits increase in `\(HDD_{actual}\)`, natural gas profits decrease
+.smaller[For a seller, futures profits decrease in actual HDDs, while natural gas profits increase.]
 
 
 ---
@@ -394,17 +405,27 @@ The market price should aggregate everyone's beliefs about weather
 
 --
 
-If traders actually internalize climate information, we should see weather derivative prices respond to weather and climate forecasts
+Prices should respond to new weather forecasts
+
+---
+
+# Betting on snow: Kalshi
+
+.center[
+&lt;img src="files/11-kalshi-monthly-snow.jpg" alt="Kalshi snow markets with the Monthly filter selected, showing December 2026 snowfall bets for New York City, Philadelphia, Chicago, and Trenton." width="78%" /&gt;
+]
+
+Which side would a snow plow company take to hedge its risk: Yes or No?
 
 ---
 
 # Betting on the weather
 
-Schlenker and Taylor (2021) study whether the contract prices capitalize expected short-run weather, and long-run climate change
+We focus on Schlenker and Taylor's (2021) evidence on whether contract prices capitalize expected short-run weather
 
 --
 
-The first step is to see whether short-run weather is capitalized into the price
+Do prices incorporate information from weather forecasts?
 
 --
 
@@ -508,11 +529,11 @@ In general, prices don't move much further than 10 days before the start of July
 &lt;img src="files/16-weather-futures-prices.png" alt="" width="600px" /&gt;
 &lt;/div&gt; 
 
-But if that's true, why are there diffrences aross years?
+But if that's true, why are there differences across years?
 
 --
 
-Differences across years can be from long-run trends, El Nino, etc
+Differences across years can reflect seasonal conditions such as El Niño
 
 
 ---
@@ -689,50 +710,6 @@ It's fully internalized using forecasts up to 14 days ahead
 
 ---
 
-# Futures prices and long-run climate
-
-Weather futures capitalize short-run weather
-
---
-
-What about long-run changes in climate?
-
---
-
-If so, the long run trends in futures prices should match either:
-1. Long run trends in weather
-2. Predicted trends from climate models
-
----
-
-# Futures prices predict long-run climate
-
-&lt;div style= "float:right;position: relative;"&gt;
-&lt;img src="files/16-long-run-futures.png" alt="" width="700px" /&gt;
-&lt;/div&gt; 
-
-Y-axis: CDD/HDD relative to the city average (0 is average)
-
-Lines: contract price (dark green), actual weather CDDs/HDDs (red), climate model predicted CDD/HDDs (blue/neon)
-
---
-
-What stands out?
-
-
----
-
-# Futures prices predict long-run climate
-
-&lt;div style= "float:top;position: relative;"&gt;
-&lt;img src="files/16-long-run-futures.png" alt="" width="10000px" /&gt;
-&lt;/div&gt; 
-
-Futures prices are strongly correlated with .hi[climate model predictions], weather to a lesser extent
-
-
----
-
 class: inverse, center, middle
 name: tradable permits
 
@@ -796,35 +773,33 @@ We use a .hi[discount rate:] a value that tells us how much future dollars are w
 
 Let `\(r\)` be the discount rate, so `\(\beta = {1 \over 1+r}\)` is the discount factor
 
-Suppose we are considering two different projects that have costs and benefits that accrue differently over time
+Suppose we are choosing between two projects with the same total costs and benefits, but different timing
 
 | Year | Project A Cost | Project A Benefit | Project B Cost | Project B Benefit |
 |------|----------------|------------------|----------------|------------------|
-| 0    | 10000          | 0                | 6000           | 0                |
-| 1    | 1000           | 4000             | 0              | 1000             |
-| 2    | 0              | 4000             | 0              | 3000             |
-| 3    | 0              | 4000             | 0              | 3000             |
+| 0    | 6000           | 0                | 6000           | 0                |
+| 10   | 0              | 8000             | 0              | 0                |
+| 20   | 0              | 0                | 0              | 20000            |
+| 30   | 0              | 12000            | 0              | 0                |
 
-Project A has higher costs and benefits in nominal terms
+Both projects cost $6,000 today and deliver $20,000 in undiscounted benefits
 
 ---
 
-# A simple example
+# Which project is preferred at 5%?
 
 | Year | Project A Cost | Project A Benefit | Project B Cost | Project B Benefit |
 |------|----------------|------------------|----------------|------------------|
-| 0    | 10000          | 0                | 6000           | 0                |
-| 1    | 1000           | 4000             | 0              | 1000             |
-| 2    | 0              | 4000             | 0              | 3000             |
-| 3    | 0              | 4000             | 0              | 3000             |
+| 0    | 6000           | 0                | 6000           | 0                |
+| 10   | 0              | 8000             | 0              | 0                |
+| 20   | 0              | 0                | 0              | 20000            |
+| 30   | 0              | 12000            | 0              | 0                |
 
-**Project A:**
+**Project A:** `\(NPV_A = \frac{8000}{1.05^{10}} + \frac{12000}{1.05^{30}} - 6000 = 1687.84\)`
 
-`\(PV_A = \frac{4000}{1.05^1} + \frac{4000}{1.05^2} + \frac{4000}{1.05^3} - \frac{10000}{1.05^0} - \frac{1000}{1.05^1} = -59.39\)`
+**Project B:** `\(NPV_B = \frac{20000}{1.05^{20}} - 6000 = 1537.79\)`
 
-**Project B:**
-
-`\(PV_B = \frac{1000}{1.05^1} + \frac{3000}{1.05^2} + \frac{3000}{1.05^3} - \frac{6000}{1.05^0} = 264.98\)`
+.hi[Choose A:] at 5%, its earlier benefits give it the higher NPV
 
 ---
 
@@ -832,18 +807,16 @@ Project A has higher costs and benefits in nominal terms
 
 | Year | Project A Cost | Project A Benefit | Project B Cost | Project B Benefit |
 |------|----------------|------------------|----------------|------------------|
-| 0    | 10000          | 0                | 6000           | 0                |
-| 1    | 1000           | 4000             | 0              | 1000             |
-| 2    | 0              | 4000             | 0              | 3000             |
-| 3    | 0              | 4000             | 0              | 3000             |
+| 0    | 6000           | 0                | 6000           | 0                |
+| 10   | 0              | 8000             | 0              | 0                |
+| 20   | 0              | 0                | 0              | 20000            |
+| 30   | 0              | 12000            | 0              | 0                |
 
-**Project A:**
+**Project A:** `\(NPV_A = \frac{8000}{1.03^{10}} + \frac{12000}{1.03^{30}} - 6000 = 4896.59\)`
 
-`\(PV_A = \frac{4000}{1.03^1} + \frac{4000}{1.03^2} + \frac{4000}{1.03^3} - \frac{10000}{1.03^0} - \frac{1000}{1.03^1} = 343.57\)`
+**Project B:** `\(NPV_B = \frac{20000}{1.03^{20}} - 6000 = 5073.52\)`
 
-**Project B:**
-
-`\(PV_B = \frac{1000}{1.03^1} + \frac{3000}{1.03^2} + \frac{3000}{1.03^3} - \frac{6000}{1.03^0} = 544.09\)`
+.hi[Choose B:] changing only the discount rate reverses the ranking
 
 ---
 
@@ -1007,11 +980,7 @@ Dual-role of individuals: in political roles, people are more concerned about fu
 
 # Discounting: how do we choose?
 
-.hi[Option 2:] social discounting
-
---
-
-With social discounting we determine the discount rate from economic and ethical considerations
+.hi[Option 2: social discounting] uses economic and ethical considerations
 
 --
 
@@ -1025,25 +994,29 @@ First, .hi[time]: people are impatient
 
 And .hi[growth/inequality]: all else equal, if someone is richer in 10 years, a dollar is worth more to them today than in 10 years (in utility terms)
 
+--
+
+Those future dollars provide less additional well-being, so we discount them more relative to dollars today
+
 
 ---
 
 # Ramsey Discounting
 
-With a decent amount of math we can write the social discount rate `\(r\)` as a function of three terms:
+The social discount rate combines three terms:
 `$$r = \delta + \eta \times g$$`
 
 --
 
-`\(\delta\)` is called the .hi[pure rate of time preference] or .hi[utility discount rate]: how much do we value future *utility*
+`\(\delta\)`: .hi[utility discount rate] — how much less weight do we put on future well-being just because it comes later?
 
 --
 
-`\(\eta\)` is the .hi[elasticity of marginal utility]: how quickly does marginal utility (benefit) decline in consumption (how severe are diminishing marginal returns)?
+`\(\eta\)`: .hi[inequality aversion] — how much more do we value an extra dollar when it goes to someone poorer?
 
 --
 
-`\(g\)` is the .hi[growth rate]: how fast does consumption grow over time?
+`\(g\)`: .hi[consumption growth] — how much richer or poorer will future generations be?
 
 ---
 
@@ -1054,10 +1027,10 @@ Here's some alternative descriptions of how to think about these terms:
 --
 
 .pull-left[
-`\(\delta\)`: how much is 1 util tomorrow worth today?
+`\(\delta\)`: the .hi[utility discount rate]
 
-- The pure .hi["I want it now"] part of discounting
-- Bigger `\(\delta\)` means we care less about future utility just because it comes later
+- The .hi["I want it now"] part of discounting
+- Bigger `\(\delta\)` means we put less weight on future well-being just because it comes later
 ]
 
 .pull-right[
@@ -1069,26 +1042,37 @@ Here's some alternative descriptions of how to think about these terms:
 
 # Ramsey Discounting
 
-Here's the rest:
+What's the intuition behind `\(\eta g\)`?
 
 --
 
-`\(\eta\)`: how much do we value poorer vs richer times/generations? Bigger `\(\eta\)` `\(\rightarrow\)` more averse to inequality over time
-- `\(\eta = - \frac{\partial U'(X)}{\partial X}{X \over U'(X)} =  - U''(X){X \over U'(X)}\)`: tells us how .hi[concave utility] is, or how strong .hi[diminishing marginal utility] is
-- If `\(\eta\)` is large, the utility value of an extra dollar falls quickly as consumption/wealth rises
+If future consumption per person is `\(X\)` times current consumption, an extra dollar provides `\(1/X^{\eta}\)` as much additional well-being&lt;sup&gt;1&lt;/sup&gt;
+
+.footnote[&lt;sup&gt;1&lt;/sup&gt; This comes from economic theory we won't cover in class]
 
 --
 
-`\(g\)`: how rich will we / future generations be compared to today?
+Suppose consumption doubles: `\(X = 2\)`, so `\(C_{\text{future}} = 2 C_{\text{present}}\)`
+
+--
+
+- `\(\eta = 1\)`: `\(1/2^1 = 1/2\)` — .hi[half as much]
+- `\(\eta = 2\)`: `\(1/2^2 = 1/4\)` — .hi[one-quarter as much]
+
+--
+
+Larger `\(\eta\)` means the value of an extra dollar falls more as people get richer
 
 
 ---
 
 # Ramsey Discounting
 
-`\(\eta\)`: how much do we value poorer vs richer times/generations? Bigger `\(\eta\)` `\(\rightarrow\)` more averse to inequality over time
+`$$r = \delta + \eta g$$`
 
-`\(g\)`: how rich will we / future generations be compared to today?
+`\(\eta\)`: .hi[inequality aversion] — how strongly we favor giving extra dollars to the poorer generation
+
+`\(g\)`: .hi[consumption growth] — how much richer or poorer will future generations be?
 
 --
 
@@ -1100,66 +1084,9 @@ But if future generations are poorer (`\(g &lt; 0\)`) a larger `\(\eta\)` puts .
 
 ---
 
-# Ramsey Discounting
-
-`$$r = \delta + \eta \times g$$`
-
-What this means is that if we have values for `\(r\)`, `\(\eta\)`, and `\(g\)`, we can compute the "correct" discount rate from a social perspective
-
---
-
-How do we get values for these terms?
-
---
-
-Two common approaches: .hi[descriptive] and .hi[prescriptive]
-
-
----
-
-# Ramsey Discounting: the descriptive approach
-
-The descriptive approach aims to calibrate the discount rate to the real world: market data can tell us how people value the future
-
---
-
-We can observe `\(g\)` in the data / forecasts
-
---
-
-We can sometimes estimate `\(\eta\)` from observed behavior over time
-
---
-
-Once we pick a `\(\delta\)` we have our discount rate `\(r\)`
-
---
-
-The descriptive approach generally chooses `\(\delta\)` so `\(r\)` matches market rates
-
---
-
-Most philosophers and economists would probably not prescribe the descriptive approach
-
----
-
-# Ramsey Discounting: the prescriptive approach
-
-First we decide on the "correct" level of `\(\delta\)` and `\(\eta\)`
-
---
-
-Then we observe `\(g\)` in the data / forecasts
-
---
-
-That gives us `\(r\)`
-
----
-
 # What's the utility discount rate?
 
-Both approaches depend on us choosing `\(\delta\)`
+Choosing the utility discount rate `\(\delta\)` means deciding how much weight to put on future well-being
 
 --
 
@@ -1175,44 +1102,36 @@ Ramsey (1928): placing different weights upon the utility of different generatio
 
 Harrod (1948): discounting utility represented a 'polite expression for rapacity and the conquest of reason by passion'
 
---
-
-The above arguments are ethical arguments, so are typically used by those favoring the prescriptive approach
-
 
 ---
 
-# What's the discount rate? Descriptive
+# Choosing a discount rate
 
-The descriptive approach often results in the discount rate lying between 2 and 7% because that's where the market interest rate typically lies
-
---
-
-`\(g\)` is observed and generally between 1 and 3%
+Use data and forecasts for consumption growth `\(g\)`
 
 --
 
-`\(\eta\)` is then often estimated to be between 1 and 4
+For example, suppose we choose `\(\delta = 2\%\)` and `\(\eta = 2\)`, and forecast `\(g = 2\%\)`
 
 --
 
-`\(\delta\)` is then 2-3% from reverse engineering the observed market rates
+`$$r = \delta + \eta g = 2\% + 2 \times 2\% = 6\%$$`
 
 --
 
-Quick example: `\(\delta = 2\%, \eta = 2, g = 2\% \rightarrow r = 6\%\)`
+Our choices for how to value future well-being and inequality combine with expected growth to determine `\(r\)`
 
 ---
 
-# What's the discount rate? Prescriptive
+# Choosing the utility discount rate
 
-The prescriptive approach often results in `\(\delta\)` being zero or nearly zero for the ethical reasons described above: 
+Choosing `\(\delta = 0\)` gives equal weight to well-being today and in the future
 
 What justification do we have for treating the well-being of future generations less than ourselves?
 
 ---
 
-# What's the discount rate? Prescriptive
+# Choosing inequality aversion
 
 Choosing `\(\eta\)` also conveys ethical choices: how do we weigh the distribution of consumption across generations
 
@@ -1229,97 +1148,6 @@ Recall: `\(r = \delta + \eta g\)`
 --
 
 - `\(\eta\)` is large: if there is negative growth, we are .hi[more] likely to invest in the future (future generations will be poorer than today)
-
----
-
-# Distributive justice
-
-How should we think about well-being across generations?
-
---
-
-.hi[Utilitarianism]: maximize total utility across people/generations
-
---
-
-.hi[Egalitarianism]: care not just about total utility, but also about how well-being is distributed
-
---
-
-.hi[Rawlsianism]: put the most weight on the .hi[worst-off] people/generations
-
---
-
-These ethical views lead to different choices for `\(\delta\)` and `\(\eta\)`
-
----
-
-# Distributive justice
-
-Rawls' theory of justice applied here would set `\(\delta = 0\)` and `\(\eta = \infty\)`: fairness for all
-
---
-
-More egalitarian perspectives with respect to:
-
-.hi[time] 
---
-yields a smaller `\(\delta\)` and `\(r\)`
-
---
-
-.hi[intergenerational inequality] 
---
-yields a larger `\(\eta\)` and larger `\(r\)` if growth is positive
-
-
----
-
-# What do the experts think? Drupp et al. (2018)
-
-&lt;center&gt;
-&lt;img src="files/11-experts-1.png" alt="" width="70%" /&gt;
-&lt;/center&gt;
-
----
-
-# What do the experts think? Drupp et al. (2018)
- 
-&lt;center&gt;
-&lt;img src="files/11-experts-2.png" alt="" width="70%" /&gt;
-&lt;/center&gt;
-
----
-
-# What do the experts think? Drupp et al. (2018)
-
-&lt;center&gt;
-&lt;img src="files/11-experts-3.png" alt="" width="70%" /&gt;
-&lt;/center&gt;
-
----
-
-# What do the experts think? Drupp et al. (2018)
-
-&lt;center&gt;
-&lt;img src="files/11-experts-4.png" alt="" width="70%" /&gt;
-&lt;/center&gt;
-
----
-
-# What do the experts think? Drupp et al. (2018)
-
-&lt;center&gt;
-&lt;img src="files/11-experts-5.png" alt="" width="70%" /&gt;
-&lt;/center&gt;
-
----
-
-# What do the experts think? Drupp et al. (2018)
-
-&lt;center&gt;
-&lt;img src="files/11-experts-6.png" alt="" width="70%" /&gt;
-&lt;/center&gt;
 
 ---
 
@@ -1360,10 +1188,10 @@ yields a larger `\(\eta\)` and larger `\(r\)` if growth is positive
 # But that A-4 update was reversed in 2025
 
 .pull-left[
-On .hi[February 12, 2025], the Trump OMB issued Memorandum .hi[M-25-15]:
+On February 12, 2025, the Trump OMB issued Memorandum .hi[M-25-15]:
 
-- revoked the .hi[November 9, 2023] Circular A-4 update
-- reinstated the older .hi[September 17, 2003] Circular A-4
+- revoked the November 9, 2023 Circular A-4 update
+- reinstated the older September 17, 2003 Circular A-4
 - so this shift toward lower federal discount rates was at least partly reversed
 ]
 
@@ -1502,7 +1330,7 @@ Suppose a hypothetical public transit project is going to impose 1 trillion doll
 
 --
 
-Suppose the pure rate of time preference `\(\delta = 1\%\)`, and the elasticity of marginal utility `\(\eta = 1\)` so that the discount rate `\(r = 1\% + 1 \times g\)`
+Suppose the utility discount rate `\(\delta = 1\%\)`, and inequality aversion `\(\eta = 1\)` so that the discount rate `\(r = 1\% + 1 \times g\)`
 
 --
 
@@ -1516,9 +1344,9 @@ What are the current expected costs of the project?
 
 # Why do discount rates change over time?
 
-First convert the two growth states into discount rates:
+First convert the two growth futures into discount rates:
 
-`$$r = 1\% + g$$`
+`$$r = 1\% + 1 \times g$$`
 
 --
 
@@ -1960,11 +1788,22 @@ Comparing munis offered in the same state and year, controlling for other factor
 
 # Gross spread
 
-&lt;div style= "float:right;position: relative;"&gt;
-&lt;img src="files/16-gross-spread-results.png" alt="" width="700px" /&gt;
-&lt;/div&gt; 
+.pull-left[
+.smaller[
+An .hi[underwriter] buys the municipality's bonds and resells them to investors
 
-They have higher gross spreads (higher underwriter search costs): 10-15bp higher for long-term bonds
+.hi[Gross spread] = resale price minus purchase price, compensating the underwriter
+
+Investors worry about future flooding and repayment
+
+Underwriters charge more for the effort of finding willing buyers
+]
+]
+
+.pull-right[
+&lt;img src="files/16-gross-spread-results.png" alt="" width="100%" /&gt;
+
+]
 
 ---
 
@@ -2398,160 +2237,108 @@ With one more piece of information - the .hi[costs] of the legislation - we can 
 
 ---
 
-# Equity markets
+# Equity markets: the big picture
 
-We can back out the costs of the legislation from .hi[stock return] data
-
---
-
-Let's write down a simple model of stock returns and firm value to see how
+Stock prices reflect investors' expectations of firms' future profits
 
 --
 
-- `\(P_t:\)` probability of WM passing
-- `\(V^{WM}_{i,t}:\)` the value of firm `\(i\)` on day `\(t\)` if WM .hi[passes]
-- `\(V^{-}_{i,t}:\)` the value of firm `\(i\)` on day `\(t\)` if WM .hi[does not pass]
-- `\(V_{i,t}:\)` the expected value of firm `\(i\)` on day `\(t\)` based on the probability of WM passing:
-  - `\(V_{i,t} = P_t \times V^{WM}_{i,t} + (1 - P_t) \times V^{-}_{i,t}\)`
-  - `\(V_{i,t}\)` is the prediction market weighted average
-  
-To keep it simple, assume nothing else is changing besides WM probabilities
+If climate policy becomes more likely, firms expected to lose profits should fall in value
 
+--
+
+We combine two signals:
+
+- .hi[Prediction markets:] how much did the chance of the policy passing change?
+- .hi[Stock markets:] how much did firms' values change?
+
+--
+
+Together, they tell us how investors expect the policy to affect firms
 
 ---
 
-# Equity markets
+# Equity markets: a simple example
 
-`$$V_{i,t} = P_t \times V^{WM}_{i,t} + (1 - P_t) \times V^{-}_{i,t}$$`
+Suppose the chance of the policy passing rises from .hi[20% to 30%]
 
---
-
-Define `\(E^{WM}_i\)` as the percentage effect of WM on firm value: `\(E^{WM}_i = \frac{V^{WM}_{i,t} - V^{-}_{i,t}}{V^{-}_{i,t}}\)`
-
-`\(E^{WM}_i\)` tells us how much firm value changed as a result of WM going into effect
+At the same time, a firm's stock market value falls by .hi[$1 million]
 
 --
 
-Rewrite `\(V_{i}\)` in terms of `\(E^{WM}_i\)`:
+The news moved the chance of passage by only one-tenth
 
-`$$V_{i,t} = V^{-}_{i,t} \times (1 + P_t \, E^{WM}_i)$$`
+So the implied loss if the policy passes is .hi[$10 million]
 
-The firm value on day `\(t\)` is the value of the firm if WM doesn't pass `\((V^{-}_{i,t})\)`, but scaled up by the effect of WM `\((E^{WM}_i)\)` times the chances WM passes `\((P_t)\)`
+--
 
+This assumes the policy news is the only thing changing the firm's value
 
 ---
 
-# Equity markets
+# Equity markets: reading the figure
 
-`$$V_{i,t} = V^{-}_{i,t} \times (1 + P_t \, E^{WM}_i)$$`
+.pull-left[
+.smallest[
+.hi[Horizontal axis:] the industry's energy spending as a share of sales
 
-.hi[Stock returns] `\(r_{i,t}\)` are the change in log firm value: 
-`$$r_{i,t} = \ln V_{i,t} - \ln V_{i,t-1} = \ln \frac{V_{i,t}}{V_{i,t-1}}$$`
+.hi[Red line at 5%:] the cutoff for receiving free permits
 
-We can write this as:
+.hi[Vertical axis:] estimated change in firm value if WM passes, relative to no WM
 
+For example, `\(-0.04\)` means a .hi[4% loss in firm value]
 
-`$$r_{i,t} = \ln \frac{V^{-}_{i,t} \times (1 + P_t \, E^{WM}_i)}{V^{-}_{i,t-1} \times (1 + P_{t-1} \, E^{WM}_i)}$$`
+Stock-price reactions are scaled by changes in passage probability, as in our example
+]
+]
 
+.pull-right[
+&lt;img src="files/16-wm-rdd-plot.png" alt="" width="100%" /&gt;
 
----
-
-# Equity markets
-
-`\begin{align}
-  r_{i,t} &amp;= \ln \frac{V^{-}_{i,t} \times (1 + P_t \, E^{WM}_i)}{V^{-}_{i,t-1} \times (1 + P_{t-1} \, E^{WM}_i)} \\
-  r_{i,t} &amp;= \ln \frac{V^{-}_{i,t}}{V^{-}_{i,t-1}} \ln \frac{(1 + P_t \, E^{WM}_i)}{(1 + P_{t-1} \, E^{WM}_i)} \\
-  r_{i,t} &amp;= \ln \frac{V^{-}_{i,t}}{V^{-}_{i,t-1}} \times \left[ \overbrace{\underbrace{\ln (1 + P_t \, E^{WM}_i)}_{\approx P_t \, E^{WM}_i}}^{\ln (1+x) \approx x} - \overbrace{\underbrace{\ln (1 + P_{t-1} \, E^{WM}_i)}_{\approx P_{t-1} \, E^{WM}_i}}^{\ln (1+x) \approx x} \right] \\
-  r_{i,t} &amp;= P_{t} E^{WM}_i - P_{t-1} E^{WM}_i + \underbrace{\ln \frac{V^{-}_{i,t}}{V^{-}_{i,t-1}}}_{\substack{\ln 1 = 0 \\ \text{if not changing}}}
-\end{align}`
+]
 
 ---
 
-# Equity markets
+# Equity markets: what does the jump mean?
 
-`$$r_{i,t} = P_{t} E^{WM}_i - P_{t-1} E^{WM}_i = (P_t - P_{t-1}) \times E^{WM}_i$$`
+.pull-left[
+.smallest[
+Compare firms .hi[just below and just above 5%] energy intensity
 
-If no other determinants of firm value are changing from day-to-day, the stock return tells us the effect of WM on firm value scaled by the change in the probability that WM happens
+As WM becomes more likely, firms just below the cutoff lose value
 
---
+Firms just above the cutoff fare better because they would receive free permits
 
-We have data on stock returns `\(r_{i,t}\)`, we have data on market expectations `\(P_t, P_{t-1}\)`, we can then get `\(E^{WM}_i\)`
+The .hi[upward jump] measures the estimated value of free permits if WM passes
+]
+]
 
----
+.pull-right[
+&lt;img src="files/16-wm-rdd-plot.png" alt="" width="100%" /&gt;
 
-# Equity markets: getting MAC
-
-&lt;div style= "float:right;position: relative;"&gt;
-&lt;img src="files/16-wm-rdd-plot.png" alt="" width="600px" /&gt;
-&lt;/div&gt; 
-
-.hi[X-axis:] energy intensity
-
-.hi[Red line:] cut off for free permits
-
-.hi[Y-axis:] change in firm value from WM
-
---
-
-WM generally has a bigger negative effect on firm valuations the more energy intensive the firm
-
---
-
-.hi[But:] getting free permits mitigates the negative impact!
-
+]
 
 ---
 
-# Equity markets: getting MAC
+# Equity markets: what do we learn?
 
-
-&lt;div style= "float:right;position: relative;"&gt;
-&lt;img src="files/16-wm-rdd-plot.png" alt="" width="600px" /&gt;
-&lt;/div&gt; 
-
-At an energy intensity of 5%, WM reduces firm value by about 6%!
-
-This is the present value of the expected costs of having to buy permits in an auction versus getting them for free
-
-How do we get the MAC (i.e. the implied permit price)?
-
----
-
-# Equity markets: getting MAC
-
-- `\(\tau\)`: permit price / MAC
-- `\(E_t\)`: emissions
-- `\(r\)`: interest rate
-
-The present value of the expected costs is: `\(.06 = \sum_{t=0}^\infty \frac{\tau \times E_t}{(1+r)^t}\)`
+The difference in firm values tells us the .hi[value of receiving free permits]
 
 --
 
-If we have forecasts about emissions and the interest rate, we can solve for `\(\tau\)`!
-
----
-
-# Equity markets: getting MAC
-
-&lt;div style= "float:right;position: relative;"&gt;
-&lt;img src="files/16-mac-table.png" alt="" width="600px" /&gt;
-&lt;/div&gt; 
-
-Using the listed decline in emissions and a 5% interest rate gives us these MACs
+Using the number and timing of those permits, we can infer an expected .hi[price per permit]
 
 --
 
-In 2010 MACs were...quite low!
+Firms cut emissions until the cost of one more ton of abatement equals the permit price
 
-At most `\(18/tCO_2\)`, about 1/10 the current best estimate of MD, 1/3 the best estimate in 2010
-
---
-
-What does this imply about WM?
+So the permit price tells us the .hi[marginal abatement cost]
 
 --
 
-If MAC &lt; MD, then the cap is .hi[below] the socially efficient level
+Meng estimates roughly .hi[&amp;#36;5–&amp;#36;19 per ton of CO&lt;sub&gt;2&lt;/sub&gt;e] under Waxman-Markey
+
+We can learn about a policy's expected costs .hi[even if it never passes]
     </textarea>
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
 <script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
